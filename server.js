@@ -100,6 +100,11 @@ app.post('/api/quiz-result', (req, res) => {
 // Page routes
 app.use('/', pagesRouter);
 
+// Anything else: a plain 404 (not indexed)
+app.use((req, res) => {
+  res.status(404).set('X-Robots-Tag', 'noindex').type('html').send('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found | ELATEVE</title></head><body style="font-family:system-ui,sans-serif;background:#F7F5F0;color:#1A1A1A;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center"><div><h1 style="font-weight:300">Page not found</h1><p><a href="/" style="color:#8B6914">Back to ELATEVE</a> · <a href="/es/" style="color:#8B6914">Español</a> · <a href="/fr/" style="color:#8B6914">Français</a></p></div></body></html>');
+});
+
 app.listen(PORT, () => {
   console.log(`ELATEVE running at http://localhost:${PORT}`);
 });

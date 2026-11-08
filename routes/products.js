@@ -1,7 +1,6 @@
 const express = require('express');
 const router = express.Router();
 const products = require('../data/products');
-const blogPosts = require('../data/blog');
 const quizzes = require('../data/quizzes');
 
 // GET /api/products — all products or filtered by category
@@ -40,26 +39,6 @@ router.get('/featured', (req, res) => {
 });
 
 // Parse a "Mon YYYY" label (e.g. "Aug 2026") to a sortable timestamp
-function postTime(label) {
-  const t = Date.parse(String(label || '').replace(/^([A-Za-z]+)\s+(\d{4})$/, '$1 1, $2'));
-  return Number.isNaN(t) ? 0 : t;
-}
-
-// GET /api/blog — all blog posts (without full content for list view), newest first
-router.get('/blog', (req, res) => {
-  const summaries = blogPosts
-    .map(({ content, htmlContent, ...rest }) => rest)
-    .sort((a, b) => postTime(b.date) - postTime(a.date));
-  res.json({ count: summaries.length, posts: summaries });
-});
-
-// GET /api/blog/:id — single blog post with full content
-router.get('/blog/:id', (req, res) => {
-  const post = blogPosts.find(p => p.id === parseInt(req.params.id));
-  if (!post) return res.status(404).json({ error: 'Post not found' });
-  res.json(post);
-});
-
 // GET /api/quizzes — all 4 stage assessments
 router.get('/quizzes', (req, res) => {
   res.json(quizzes);

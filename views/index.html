@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="{{HTML_LANG}}" data-theme="light">
 <head>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -31,7 +31,7 @@
   fbq('init', '1837816283548029');
   fbq('track', 'PageView');
   </script>
-  <noscript><img height="1" width="1" style="display:none"
+  <noscript><img alt="" height="1" width="1" style="display:none"
   src="https://www.facebook.com/tr?id=1837816283548029&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
@@ -40,11 +40,12 @@
   <title>{{PAGE_TITLE}}</title>
   <meta name="description" content="{{PAGE_DESCRIPTION}}">
   <link rel="canonical" href="{{CANONICAL_URL}}">
+  {{HREFLANGS}}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@100;200;300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css?v=20261022-kx45">
-  <link rel="stylesheet" href="/css/pages.css?v=20261022-kx45">
+  <link rel="stylesheet" href="/css/styles.css?v=20261108-seo2">
+  <link rel="stylesheet" href="/css/pages.css?v=20261108-seo2">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -52,43 +53,17 @@
   <meta property="og:title" content="{{PAGE_TITLE}}">
   <meta property="og:description" content="{{PAGE_DESCRIPTION}}">
   <meta property="og:url" content="{{CANONICAL_URL}}">
-  <meta property="og:image" content="https://www.elatevewellness.com/images/site/hero-machines.jpg">
-  <meta property="og:image:width" content="1600">
-  <meta property="og:image:height" content="684">
-  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta property="og:locale" content="{{OG_LOCALE}}">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{PAGE_TITLE}}">
   <meta name="twitter:description" content="{{PAGE_DESCRIPTION}}">
-  <meta name="twitter:image" content="https://www.elatevewellness.com/images/site/hero-machines.jpg">
+  <meta name="twitter:image" content="{{OG_IMAGE}}">
 
   <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "ELATEVE powered by Kloodos",
-    "url": "https://www.elatevewellness.com/",
-    "logo": "https://www.elatevewellness.com/images/elateve-logo-lockup.png",
-    "description": "The exclusive longevity technology partnership for Spain and Europe, based in Barcelona.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Barcelona",
-      "addressCountry": "ES"
-    },
-    "email": "team@elatevewellness.com",
-    "sameAs": []
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "ELATEVE powered by Kloodos",
-    "url": "https://www.elatevewellness.com/"
-  }
-  </script>
+  {{JSONLD}}
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -104,17 +79,17 @@
       </a>
       <div class="nav-links" id="navLinks">
         <a href="/" data-page="home" data-i18n="nav.home">Home</a>
+        <a href="/private-home-spa" data-page="homespa" data-i18n="nav.homespa">Private Home Spa</a>
         <a href="/projects" data-page="projects" data-i18n="nav.projects">Our Projects</a>
         <a href="/machinery" data-page="machinery" data-i18n="nav.machinery">The Machinery</a>
         <a href="/why-us" data-page="whyus" data-i18n="nav.whyus">Why Us</a>
-        <a href="/blog" data-page="blog" data-i18n="nav.journal">Journal</a>
         <a href="mailto:team@elatevewellness.com" class="nav-book" data-contact data-i18n="cta.book">Book 30 Minutes</a>
       </div>
       <div class="nav-actions">
         <div class="lang-switch" id="langSwitch" role="group" aria-label="Language / Idioma / Langue">
-          <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
-          <button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
-          <button type="button" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+          <a href="{{L:en}}" hreflang="en" lang="en" aria-label="English" {{CUR:en}}>EN</a>
+          <a href="{{L:es}}" hreflang="es" lang="es" aria-label="Español" {{CUR:es}}>ES</a>
+          <a href="{{L:fr}}" hreflang="fr" lang="fr" aria-label="Français" {{CUR:fr}}>FR</a>
         </div>
         <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" data-i18n-alt="nav.menu">
           <span></span><span></span>
@@ -135,9 +110,8 @@
 
   <!-- PAGE CONTAINER -->
   <main id="app">
-
-    <!-- ==================== HOME PAGE ==================== -->
-    <section class="page page--home active" id="page-home"><div class="px">
+<!--PAGE:home-->
+    <section class="page page--home" id="page-home"><div class="px">
   <section class="band vband">
     <div class="wrap">
       <div class="vband-grid">
@@ -164,28 +138,67 @@
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow" data-i18n="h.hero.eye">A longevity partnership · Barcelona · Spain &amp; Europe</p>
-          <h1 data-i18n-html="h.hero.h">Your spa is the most <span class="gold-text">underused room</span> in the building.</h1>
-          <p class="lead" data-i18n="h.hero.lead">ELATEVE powered by Kloodos turns it into a medical-grade longevity floor that guests pay a premium for: concept, technology, protocols, training and service from one partner. The complete wellness &amp; longevity offer for hospitality, delivered end to end.</p>
+          <p class="eyebrow" data-i18n="n.h.eye">Tailor-made wellness spaces · Barcelona · Spain &amp; Europe</p>
+          <h1 data-i18n-html="n.h.h">Wellness spaces <span class="gold-text">designed around you</span>, for hotels and private homes.</h1>
+          <p class="lead" data-i18n="n.h.lead">ELATEVE powered by Kloodos plans the space, combines the technologies, customises the finishes and creates the protocols that make it a pleasure to use every day. We also train your team and look after the project from the first sketch to daily use.</p>
           <div class="btn-row">
             <a class="btn btn-gold" href="mailto:team@elatevewellness.com" data-contact data-i18n="cta.book">Book 30 Minutes</a>
-            <a class="btn btn-line" href="#home-return" data-scroll="home-return" data-i18n="h.hero.see">See the return</a>
+            <a class="btn btn-line" href="/private-home-spa" data-page="homespa" data-i18n="n.h.cta2">Private home spa</a>
           </div>
         </div>
         <div class="hero-media">
-          <img src="/images/site/hero-machines.jpg" alt="K-Float dry float, Kokoon nervous system pod and Cell-Stack red light bed" data-i18n-alt="h.hero.alt" class="hero-wide" width="1600" height="684" fetchpriority="high">
+          <img src="/images/site/hero-machines.jpg" alt="K-Float dry float, Kokoon pod and Cell-Stack red light bed: three technologies combined in one wellness space" data-i18n-alt="n.h.alt" class="hero-wide" width="1600" height="684" fetchpriority="high">
           <div class="float-card">
-            <span class="eyebrow" data-i18n="h.fc.eye">Modelled payback</span>
-            <span class="num" data-i18n="h.fc.num">5–8 months</span>
-            <span class="cap" style="grid-column:1/-1" data-i18n="h.fc.cap">per machine, on comparable installations</span>
+            <span class="eyebrow" data-i18n="n.h.fc.eye">Every project</span>
+            <span class="num" data-i18n="n.h.fc.num">100% tailor-made</span>
+            <span class="cap" style="grid-column:1/-1" data-i18n="n.h.fc.cap">space, technology, finishes and protocols, designed together</span>
           </div>
         </div>
       </div>
       <div class="kpis">
-        <div class="kpi"><span class="num">+36%</span><span class="cap" data-i18n="h.k1">More spend per trip from wellness travellers</span></div>
-        <div class="kpi"><span class="num">€140k+</span><span class="cap" data-i18n-html="h.k2">A year from one HBOT lounger on ~4&nbsp;m² (illustrative)</span></div>
-        <div class="kpi"><span class="num">15+</span><span class="cap" data-i18n="h.k3">Medical-grade technologies, one source</span></div>
-        <div class="kpi"><span class="num">1</span><span class="cap" data-i18n="h.k4">Partner, from floor plan to outcome</span></div>
+        <div class="kpi"><span class="num">100%</span><span class="cap" data-i18n="n.h.k1">Tailor-made design, finishes and combination of technologies</span></div>
+        <div class="kpi"><span class="num">1</span><span class="cap" data-i18n="n.h.k2">Partner, from floor plan to daily use</span></div>
+        <div class="kpi"><span class="num" data-i18n="n.h.k3n">Protocols</span><span class="cap" data-i18n="n.h.k3">and team training included with every solution</span></div>
+        <div class="kpi"><span class="num">K-Suite</span><span class="cap" data-i18n="n.h.k4">Kloodos technology in Manchester United’s first-team recovery suite</span></div>
+      </div>
+      <div class="pos"><p class="eyebrow" data-i18n="n.pos.eye">In one sentence</p><p class="lead" data-i18n="n.pos.p">ELATEVE powered by Kloodos designs luxury private spas and recovery rooms in Spain, for homes and hotels: we plan the space, combine the technologies, customise the finishes and create the protocols, then train your team and support you from the first sketch to daily use. Our technology partner, Kloodos, supplies recovery technology used in elite sport, including at Manchester United.</p></div>
+    </div>
+  </section>
+
+  <section class="opp">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="n.h.two.eye">Who we design for</p>
+        <h2 data-i18n="n.h.two.h">Hotels and clubs. Private homes.</h2>
+      </div>
+      <div class="duo">
+        <div>
+          <span class="eyebrow" data-i18n="n.h.two1.k">Hotels, resorts &amp; clubs</span>
+          <h3 data-i18n="n.h.two1.t">Turnkey wellness floors</h3>
+          <p data-i18n="n.h.two1.p">A complete offer for your property: concept and space planning, technology supply and installation, integrated protocols, team training and launch support.</p>
+          <a class="btn btn-line" href="/projects" data-page="projects" data-i18n="n.h.two1.a">See our projects</a>
+        </div>
+        <div>
+          <span class="eyebrow" data-i18n="n.h.two2.k">Private homes</span>
+          <h3 data-i18n="n.h.two2.t">Your spa at home</h3>
+          <p data-i18n="n.h.two2.p">From a basement to a full villa: a private spa or recovery room planned around your home, with custom finishes and protocols that are easy to enjoy every day.</p>
+          <a class="btn btn-gold" href="/private-home-spa" data-page="homespa" data-i18n="n.h.two2.a">Discover the private home spa</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--surface);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="n.h.pr.eye">The heart of every project</p>
+        <h2 data-i18n="n.h.pr.h">Protocols, not machines.</h2>
+        <p class="lead" data-i18n="n.h.pr.lead">Every solution includes protocols that combine physical recovery and mental relaxation (Kokoon included), designed so that using them every day is a pleasure and easy to keep up over time.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">01</span><h3 data-i18n="n.h.pr1">Physical recovery</h3><p data-i18n="n.h.pr1d">Red light, cold, heat and compression, sequenced so that each step prepares the next.</p></div>
+        <div class="step"><span class="n">02</span><h3 data-i18n="n.h.pr2">Mental relaxation</h3><p data-i18n="n.h.pr2d">Dry float and Kokoon: sound, light and vibration to switch off and unwind.</p></div>
+        <div class="step"><span class="n">03</span><h3 data-i18n="n.h.pr3">A routine you keep</h3><p data-i18n="n.h.pr3d">Simple, personal and guided, with training for you and your team and complete assistance after installation. Digital protocol software coming soon.</p></div>
       </div>
     </div>
   </section>
@@ -194,17 +207,17 @@
     <div class="wrap">
       <div class="opp-grid">
         <div class="opp-left">
-          <p class="eyebrow" data-i18n="h.opp.eye">The opportunity</p>
-          <h2 data-i18n="h.opp.h">Guests want real renewal, not passive relaxation.</h2>
-          <p class="lead" data-i18n="h.opp.lead">The clients who spend the most, and a fast-growing wave of longevity travellers, are actively looking for somewhere to put that spend. A serious, science-backed longevity offer is increasingly the reason they choose one property, or one club, over another.</p>
+          <p class="eyebrow" data-i18n="n.h.opp.eye">For hotels, resorts &amp; clubs</p>
+          <h2 data-i18n="n.h.opp.h">Guests look for real renewal, not passive relaxation.</h2>
+          <p class="lead" data-i18n="n.h.opp.lead">The guests who spend the most are looking for experiences that help them recover and unwind. A well-designed wellness floor, with protocols your team can deliver with confidence, increasingly shapes why guests choose one property or club over another.</p>
         </div>
         <div class="opp-right">
-          <p class="muted" data-i18n="h.opp.p1">Most venues cannot meet that demand, because the offer has to be assembled from parts that were never designed to work together.</p>
+          <p class="muted" data-i18n="h.opp.p1">Many venues find it hard to meet that demand, because the offer has to be assembled from parts that were never designed to work together.</p>
           <p class="muted" data-i18n="h.opp.p2">Your spa was designed for a different guest, in a different decade of demand. We assess what you already have, walk the space, draw the floor plan and advise on where every modality belongs, then propose the changes that appeal to the client walking in now.</p>
           <div class="opp-venues">
             <p class="eyebrow" style="color:var(--muted)" data-i18n="h.opp.v">Not only spas. We plan and advise across hospitality</p>
             <div class="chips">
-              <span class="chip gold" data-i18n="h.c1">Hotels &amp; resorts</span><span class="chip" data-i18n="h.c2">Private members’ clubs</span><span class="chip" data-i18n="h.c3">Coworking spaces</span><span class="chip" data-i18n="h.c4">Gyms &amp; fitness clubs</span><span class="chip" data-i18n="h.c5">Athletic &amp; sports clubs</span><span class="chip" data-i18n="h.c6">Residences</span><span class="chip" data-i18n="h.c7">Longevity clinics</span>
+              <span class="chip gold" data-i18n="h.c1">Hotels &amp; resorts</span><span class="chip" data-i18n="h.c2">Private members’ clubs</span><span class="chip" data-i18n="h.c3">Coworking spaces</span><span class="chip" data-i18n="h.c4">Gyms &amp; fitness clubs</span><span class="chip" data-i18n="h.c5">Athletic &amp; sports clubs</span><span class="chip" data-i18n="h.c6">Residences</span><span class="chip" data-i18n="n.h.c7">Private homes</span>
             </div>
           </div>
         </div>
@@ -215,10 +228,9 @@
   <section class="band">
     <div class="wrap">
       <div class="mk-head">
-        <div class="stack" style="gap:12px"><p class="eyebrow" data-i18n="h.mk.eye">The market</p><h2 data-i18n="h.mk.h">The demand is already here. The supply isn’t.</h2></div>
+        <div class="stack" style="gap:12px"><p class="eyebrow" data-i18n="h.mk.eye">The market</p><h2 data-i18n="n.h.mk.h">Demand for wellness experiences keeps growing.</h2></div>
         <div class="stack" style="gap:12px">
-          <p class="muted" data-i18n="h.mk.p1">The people driving that spend, wealthy guests, longevity travellers, executive health and elite sport budgets, are actively looking for a credible place to put it. Most properties cannot give them one.</p>
-          <p style="color:var(--on-night)" data-i18n-html="h.mk.p2">There is room for roughly one serious longevity destination per city. Whoever installs first usually keeps that position. <span class="gold-text" style="font-weight:400">Your competitors are already having this conversation with us.</span></p>
+          <p class="muted" data-i18n="n.h.mk.p1">The guests behind that spend, from wealthy travellers to executive and elite-sport budgets, are looking for a credible place to invest in how they feel. A thoughtfully designed wellness offer gives them one.</p>
         </div>
       </div>
       <div class="stats">
@@ -231,78 +243,225 @@
     </div>
   </section>
 
-  <section id="home-return">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow" data-i18n="h.rt.eye">The return</p>
-        <h2 data-i18n="h.rt.h">What the floor gives back.</h2>
-        <p class="lead" data-i18n="h.rt.lead">Three illustrative examples. Real figures depend on your footprint, positioning and rate, and are modelled properly in the proposal.</p>
-      </div>
-      <div class="cards3">
-        <div class="rcard"><span class="tag" data-i18n="h.r1.tag">HBOT lounger</span><span class="big">€140k+ / <i style="font-style:normal" data-i18n="h.yr">yr</i></span><p data-i18n-html="h.r1.p"><b style="font-weight:500">Highest earner per m².</b> Run across daily sessions from a compact footprint, a reclining HBOT lounger is one of the highest-earning assets on the floor.</p></div>
-        <div class="rcard"><span class="tag" data-i18n="h.r2.tag">Spa reconfiguration</span><span class="big" data-i18n="h.r2.big">Higher margin tier</span><p data-i18n="h.r2.p">Repositioning an underused treatment room as a cryotherapy and compression recovery suite typically lifts room utilisation and adds a premium service tier above standard treatments.</p></div>
-        <div class="rcard"><span class="tag" data-i18n="h.r3.tag">Membership &amp; retention</span><span class="big" data-i18n="h.r3.big">Recurring revenue</span><p data-i18n="h.r3.p">Operators quote a credible longevity offer as a top reason clients join and stay, protecting recurring revenue, not just treatment income.</p></div>
-      </div>
-
-      <div class="model" style="margin-top:28px">
-        <div class="stack">
-          <p class="eyebrow" data-i18n="h.mod.eye">The revenue model</p>
-          <h3 style="font-size:1.6rem" data-i18n="h.mod.h">You don’t have to take a leap of faith.</h3>
-          <p class="muted" data-i18n="h.mod.p">Before we propose anything, we model your footprint, guest profile and existing wellness revenue, and show you what a longevity studio would generate in years one, two and three. You decide on numbers, not a brochure.</p>
-          <p class="small" style="border-top:1px solid var(--line);padding-top:14px"><span class="eyebrow" style="margin-right:10px" data-i18n="h.mod.ex">Example</span><span data-i18n-html="h.mod.exd">5 treatment rooms (~200&nbsp;m²), built into your existing spa</span></p>
-        </div>
-        <div class="stack">
-          <p class="small muted" data-i18n="h.mod.cap">Studio revenue, example 5-room studio</p>
-          <div class="bars" role="img" data-i18n-alt="h.mod.aria" aria-label="Year 1 €240k to €280k, Year 2 €360k to €420k, Year 3 €480k to €560k">
-            <div class="bar-row"><span class="y" data-i18n="h.y1">Year 1</span><div class="bar"><span style="width:50%"></span><b style="width:42.9%"></b><em>€240–280k</em></div></div>
-            <div class="bar-row"><span class="y" data-i18n="h.y2">Year 2</span><div class="bar"><span style="width:75%"></span><b style="width:64.3%"></b><em>€360–420k</em></div></div>
-            <div class="bar-row"><span class="y" data-i18n="h.y3">Year 3</span><div class="bar"><span style="width:100%"></span><b style="width:85.7%"></b><em>€480–560k</em></div></div>
-          </div>
-          <p class="small muted" data-i18n="h.mod.note">Year 2 as utilisation and repeat rate build; year 3 as word of mouth and membership compound.</p>
-          <div class="payback">
-            <div><span class="num" data-i18n="h.pb1n">5 mo</span><span class="cap" data-i18n="h.pb1">Whole-body cryo, Storm</span></div>
-            <div><span class="num" data-i18n="h.pb2n">6 mo</span><span class="cap" data-i18n="h.pb2">HBOT lounger, Oxy-Stack 1S</span></div>
-            <div><span class="num" data-i18n="h.pb2n">6 mo</span><span class="cap" data-i18n="h.pb3">Red light bed, Cell-Stack Lux</span></div>
-            <div><span class="num" data-i18n="h.pb4n">8 mo</span><span class="cap" data-i18n="h.pb4">Multi-place HBOT, Oxy-Stack 2</span></div>
-          </div>
-        </div>
-      </div>
-      <p class="fine" data-i18n="h.mod.fine">Figures are illustrative, modelled on comparable installations, not a quote or a guarantee. Your numbers are built from your footprint, guest profile and existing wellness revenue during the walkthrough.</p>
-    </div>
-  </section>
-
   <section class="cta">
     <div class="wrap">
       <p class="eyebrow" style="color:var(--gold-light)" data-i18n="h.ask.eye">The ask</p>
       <h2 data-i18n="h.ask.h">Give us 30 minutes in your space.</h2>
-      <p data-i18n="h.ask.p">Whatever the venue, hotel, resort, private club, gym or coworking floor, by the end of it you will know the footprint, the technology and the protocols that fit.</p>
+      <p data-i18n="n.h.ask.p">Whether it is a hotel, a resort, a private club or your own home, you will leave with a clear view of the space plan, the technologies and the protocols that fit. Every proposal is tailor-made, and prices are always discussed with you.</p>
       <div class="steps">
         <div class="step"><span class="n">01</span><h3 data-i18n="h.ask.s1">Discovery call</h3><p data-i18n="h.ask.s1d">Your property, your guest, your current space. 30 minutes.</p></div>
         <div class="step"><span class="n">02</span><h3 data-i18n="h.ask.s2">Onsite walkthrough</h3><p data-i18n="h.ask.s2d">We walk the space, measure the footprint and map the guest flow.</p></div>
-        <div class="step"><span class="n">03</span><h3 data-i18n="h.ask.s3">Tailored proposal</h3><p data-i18n="h.ask.s3d">Technology stack, protocols, staffing and modelled return, shaped to your property.</p></div>
+        <div class="step"><span class="n">03</span><h3 data-i18n="h.ask.s3">Tailored proposal</h3><p data-i18n="n.h.ask.s3d">Space plan, technologies, finishes, protocols, training and assistance, shaped to your property or home.</p></div>
       </div>
       <a class="btn btn-gold" href="mailto:team@elatevewellness.com" data-contact data-i18n="cta.book">Book 30 Minutes</a>
     </div>
   </section>
   <section>
     <div class="wrap">
-      <div class="sec-head"><p class="eyebrow" data-i18n="h.dp.eye">Go deeper</p><h2 data-i18n="h.dp.h">See the projects, the machines and the people.</h2></div>
+      <div class="sec-head"><p class="eyebrow" data-i18n="h.dp.eye">Go deeper</p><h2 data-i18n="n.h.dp.h">Explore our projects, private home spas and technologies.</h2></div>
       <div class="deeper">
         <a href="/projects" data-page="projects"><img src="/images/site/mufc-pod.jpg" alt="" loading="lazy" width="800" height="600"><div class="t"><span data-i18n="h.dp1k">Our projects</span><b data-i18n="h.dp1t">From Manchester United to Soho House</b></div></a>
-        <a href="/machinery" data-page="machinery"><img src="/images/site/m-hbot-vip.jpg" alt="" loading="lazy" width="800" height="600"><div class="t"><span data-i18n="h.dp2k">The machinery</span><b data-i18n="h.dp2t">Nine medical-grade technologies</b></div></a>
-        <a href="/why-us" data-page="whyus"><img src="/images/site/soho-plunge.jpg" alt="" loading="lazy" width="800" height="600"><div class="t"><span data-i18n="h.dp3k">Why us</span><b data-i18n="h.dp3t">One partner, end to end</b></div></a>
+        <a href="/private-home-spa" data-page="homespa"><img src="/images/site/home-spa-concept.jpg" alt="" loading="lazy" width="800" height="600"><div class="t"><span data-i18n="n.h.dp2k">Private home spa</span><b data-i18n="n.h.dp2t">A wellness room designed around your home</b></div></a>
+        <a href="/machinery" data-page="machinery"><img src="/images/site/m-hbot-vip.jpg" alt="" loading="lazy" width="800" height="600"><div class="t"><span data-i18n="h.dp2k">The machinery</span><b data-i18n="n.h.dp3t">Technologies combined into protocols</b></div></a>
       </div>
     </div>
   </section>
     </div></section>
+<!--/PAGE:home-->
 
-    <!-- ==================== OUR PROJECTS PAGE ==================== -->
+<!--PAGE:homespa-->
+    <section class="page page--homespa" id="page-homespa"><div class="px">
+  <section class="phero">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="n.hs.eye">Private home spa · Luxury wellness design</p>
+      <h1 data-i18n="n.hs.h1">Your private spa at home, designed around your home.</h1>
+      <p class="lead" data-i18n="n.hs.lead">We design luxury home spas and private recovery rooms for villas and high-end residences, from a basement to a full wing. Every project is 100% tailor-made: the space plan, the combination of technologies, the finishes and the protocols are created for you, followed by training and complete assistance.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="mailto:team@elatevewellness.com" data-contact data-i18n="n.hs.req">Request a tailor-made proposal</a>
+        <a class="btn btn-line" href="#how" data-scroll="how" data-i18n="n.hs.how">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap two" style="align-items:center">
+      <figure class="concept">
+        <img src="/images/site/home-spa-concept.jpg" alt="Concept visualisation of a luxury private wellness room at home with two red light beds, a cryotherapy cabin, an infrared sauna and a round window lounge nook" data-i18n-alt="n.hs.fig.alt" width="1600" height="1194" fetchpriority="high">
+        <figcaption class="small muted" data-i18n="n.hs.fig.cap">Concept visualisation of a private home recovery room, planned around the architecture.</figcaption>
+      </figure>
+      <div class="stack">
+        <p class="eyebrow" data-i18n="n.hs.s1.eye">Residential wellness</p>
+        <h2 data-i18n="n.hs.s1.h">Luxury home wellness, designed like the rest of your house.</h2>
+        <p class="muted" data-i18n="n.hs.s1.p">A home spa should feel like part of the house: beautiful, comfortable and consistent with its architecture and style. We plan the space, choose and combine the technologies and customise the finishes so that everything works together, and is a pleasure to use.</p>
+        <div class="pos"><p class="eyebrow" data-i18n="n.pos.eye">In one sentence</p><p class="lead" data-i18n="n.pos.p">ELATEVE powered by Kloodos designs luxury private spas and recovery rooms in Spain, for homes and hotels: we plan the space, combine the technologies, customise the finishes and create the protocols, then train your team and support you from the first sketch to daily use. Our technology partner, Kloodos, supplies recovery technology used in elite sport, including at Manchester United.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--surface);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="n.hs.sp.eye">Any home, any space</p>
+        <h2 data-i18n="n.hs.sp.h">From a basement to a full villa.</h2>
+        <p class="lead" data-i18n="n.hs.sp.p">We adapt to any surface, architecture and design style. Every space is assessed during a visit, including access, floor load, ventilation and humidity, so the result is safe, beautiful and consistent with your home.</p>
+      </div>
+      <div class="cards4">
+        <div class="rcard"><span class="tag" data-i18n="n.hs.sp1t">Basement or lower level</span><p data-i18n="n.hs.sp1d">A calm recovery room away from daily life, planned with the right ventilation and humidity control.</p></div>
+        <div class="rcard"><span class="tag" data-i18n="n.hs.sp2t">Garage or annex</span><p data-i18n="n.hs.sp2d">A garage, studio or annex turned into a private wellness suite.</p></div>
+        <div class="rcard"><span class="tag" data-i18n="n.hs.sp3t">Pool house or spa wing</span><p data-i18n="n.hs.sp3d">Heat, cold and rest in one flowing sequence, next to the garden or the pool.</p></div>
+        <div class="rcard"><span class="tag" data-i18n="n.hs.sp4t">A full wellness floor</span><p data-i18n="n.hs.sp4d">A complete level of the villa: recovery room, relaxation lounge and changing area, designed as one.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="n.hs.pr.eye">The most important part</p>
+        <h2 data-i18n="n.hs.pr.h">Protocols, not machines.</h2>
+        <p class="lead" data-i18n="n.hs.pr.lead">Every solution includes protocols that combine physical recovery and mental relaxation (Kokoon included), designed so that using them every day is a pleasure and easy to keep up over time. Here are three examples; every protocol is adapted to you.</p>
+      </div>
+      <div class="protos">
+        <div class="proto">
+          <span class="eyebrow" data-i18n="n.hs.p.wind.eye">Wind down · evening</span>
+          <p class="small muted" data-i18n="n.hs.p.wind.sub">A calm sequence to end the day.</p>
+          <ol>
+            <li><span><b data-i18n="n.hs.p.wind.l1b">Infrared sauna.</b> <span data-i18n="n.hs.p.wind.l1">Warm, gentle heat to ease into the evening.</span></span></li>
+            <li><span><b data-i18n="n.hs.p.wind.l2b">Dry float.</b> <span data-i18n="n.hs.p.wind.l2">Weightless rest, without getting wet.</span></span></li>
+            <li><span><b data-i18n="n.hs.p.wind.l3b">Kokoon.</b> <span data-i18n="n.hs.p.wind.l3">Sound, light and vibration to switch off completely.</span></span></li>
+          </ol>
+        </div>
+        <div class="proto">
+          <span class="eyebrow" data-i18n="n.hs.p.rec.eye">Recover · after training</span>
+          <p class="small muted" data-i18n="n.hs.p.rec.sub">For active people who want to feel ready for tomorrow.</p>
+          <ol>
+            <li><span><b data-i18n="n.hs.p.rec.l1b">Compression.</b> <span data-i18n="n.hs.p.rec.l1">Gentle sequential pressure to start.</span></span></li>
+            <li><span><b data-i18n="n.hs.p.rec.l2b">Red light.</b> <span data-i18n="n.hs.p.rec.l2">A whole-body light session, dosed to you.</span></span></li>
+            <li><span><b data-i18n="n.hs.p.rec.l3b">Cold immersion or cryotherapy.</b> <span data-i18n="n.hs.p.rec.l3">A short, invigorating finish.</span></span></li>
+          </ol>
+        </div>
+        <div class="proto">
+          <span class="eyebrow" data-i18n="n.hs.p.daily.eye">Daily ritual · about 30 minutes</span>
+          <p class="small muted" data-i18n="n.hs.p.daily.sub">Short and simple, so it becomes a habit.</p>
+          <ol>
+            <li><span><b data-i18n="n.hs.p.daily.l1b">Red light.</b> <span data-i18n="n.hs.p.daily.l1">A calm start to the day, or a restful pause in it.</span></span></li>
+            <li><span><b data-i18n="n.hs.p.daily.l2b">Kokoon.</b> <span data-i18n="n.hs.p.daily.l2">A short programme to refocus or unwind.</span></span></li>
+          </ol>
+        </div>
+      </div>
+      <p class="fine" data-i18n="n.hs.pr.fine">Examples only. We also train you, your family and your household staff in every protocol, and a digital protocol system with guided sessions is coming soon.</p>
+    </div>
+  </section>
+
+  <section id="how" style="background:var(--surface);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="n.hs.how.eye">How it works</p>
+        <h2 data-i18n="n.hs.how.h">Luxury spa design, step by step.</h2>
+      </div>
+      <div class="steps six">
+        <div class="step"><span class="n">01</span><h3 data-i18n="n.hs.st1">Space planning &amp; design</h3><p data-i18n="n.hs.st1d">We visit, measure and plan the layout, the flow and the finishes, so the room feels like part of your home.</p></div>
+        <div class="step"><span class="n">02</span><h3 data-i18n="n.hs.st2">Technology combination</h3><p data-i18n="n.hs.st2d">We combine the technologies around your goals and routine, for example dry float with red light. Never a catalogue of machines.</p></div>
+        <div class="step"><span class="n">03</span><h3 data-i18n="n.hs.st3">Custom machines &amp; finishes</h3><p data-i18n="n.hs.st3d">Selected machines can be customised with your colours, branding and premium finishes, including metallic effects.</p></div>
+        <div class="step"><span class="n">04</span><h3 data-i18n="n.hs.st4">Installation &amp; architectural integration</h3><p data-i18n="n.hs.st4d">Installation coordinated with your architect, builder or interior designer, with careful attention to power, water, ventilation and access.</p></div>
+        <div class="step"><span class="n">05</span><h3 data-i18n="n.hs.st5">Protocols &amp; training</h3><p data-i18n="n.hs.st5d">Protocols created for you, with hands-on training for you, your family or your household staff.</p></div>
+        <div class="step"><span class="n">06</span><h3 data-i18n="n.hs.st6">Complete assistance</h3><p data-i18n="n.hs.st6d">Maintenance and technical support after installation, so the room stays a pleasure to use. Digital protocol software coming soon.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="n.hs.tc.eye">Technologies we combine</p>
+        <h2 data-i18n="n.hs.tc.h">The technologies behind a home recovery room.</h2>
+      </div>
+      <div class="tcards">
+        <a class="tcard" href="/machinery#m-float" data-page="machinery"><b data-i18n="n.hs.tc.float">Dry flotation</b><span data-i18n="n.hs.tc.floatd">Weightless rest on a warm water membrane, without getting wet.</span></a>
+        <a class="tcard" href="/machinery#m-pbm" data-page="machinery"><b data-i18n="n.hs.tc.pbm">Red light</b><span data-i18n="n.hs.tc.pbmd">Whole-body red and near-infrared light, with the dose set in Joules or by session time.</span></a>
+        <a class="tcard" href="/machinery#m-cryo" data-page="machinery"><b data-i18n="n.hs.tc.cryo">Cryotherapy at home</b><span data-i18n="n.hs.tc.cryod">A short, dry-cold session in an electric cabin; Storm needs no chiller or condenser.</span></a>
+        <a class="tcard" href="/machinery#m-hbot" data-page="machinery"><b data-i18n="n.hs.tc.hbot">Private hyperbaric chamber</b><span data-i18n="n.hs.tc.hbotd">A spacious, comfortable chamber for guided wellness sessions, built to EN 14931.</span></a>
+        <a class="tcard" href="/machinery#m-kokoon" data-page="machinery"><b data-i18n="n.hs.tc.kokoon">Kokoon</b><span data-i18n="n.hs.tc.kokoond">A private pod of sound, light and vibration in oak and wool, for deep relaxation.</span></a>
+        <a class="tcard" href="/machinery#m-sauna" data-page="machinery"><b data-i18n="n.hs.tc.sauna">Infrared sauna</b><span data-i18n="n.hs.tc.saunad">Full-spectrum infrared heat in a contemporary wood cabin.</span></a>
+        <a class="tcard" href="/machinery#m-plunge" data-page="machinery"><b data-i18n="n.hs.tc.plunge">Cold plunge</b><span data-i18n="n.hs.tc.plunged">Handmade in the UK, with temperature from 1 to 6°C and plumbed-in drainage.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap two" style="align-items:center">
+      <div class="stack">
+        <p class="eyebrow" data-i18n="n.hs.cu.eye">Customisation</p>
+        <h2 data-i18n="n.hs.cu.h">Your colours, your branding, your finishes.</h2>
+        <p class="muted" data-i18n="n.hs.cu.p">Selected machines can be customised for your project: exterior colours, branding and premium finishes, including metallic effects. For Manchester United’s first-team recovery suite, Kloodos created a hyperbaric chamber and a red light bed carrying the club’s branding. The same care goes into every home project.</p>
+      </div>
+      <div class="pair-img">
+        <figure><img src="/images/site/mufc-hyperbaric-custom.jpg" alt="Interior of a customised two-seat hyperbaric chamber with leather seats, ambient lighting and club branding, created for Manchester United" data-i18n-alt="n.hs.cu.a1" loading="lazy" decoding="async" width="510" height="516"><figcaption class="small muted" data-i18n="n.hs.cu.c1">Customised hyperbaric chamber for Manchester United.</figcaption></figure>
+        <figure><img src="/images/site/mufc-cellstack-custom.jpg" alt="Cell-Stack red light bed in a black finish with Manchester United branding, glowing red" data-i18n-alt="n.hs.cu.a2" loading="lazy" decoding="async" width="317" height="392"><figcaption class="small muted" data-i18n="n.hs.cu.c2">Customised Cell-Stack red light bed for Manchester United.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two" style="align-items:start">
+      <div class="stack">
+        <p class="eyebrow" data-i18n="n.hs.inc.eye">What is included</p>
+        <h2 data-i18n="n.hs.inc.h">A tailor-made proposal, always.</h2>
+        <p class="muted" data-i18n="n.hs.inc.p">No two homes are alike, so prices are always discussed with you and shaped around your space and your protocols. Book 30 minutes: a discovery call, a visit to your space, then your proposal.</p>
+        <a class="btn btn-gold" href="mailto:team@elatevewellness.com" data-contact data-i18n="cta.book">Book 30 Minutes</a>
+      </div>
+      <ul class="checklist single">
+        <li><span data-i18n="n.hs.i1">Space planning and design</span></li>
+        <li><span data-i18n="n.hs.i2">Technologies combined around your goals</span></li>
+        <li><span data-i18n="n.hs.i3">Custom finishes on selected machines</span></li>
+        <li><span data-i18n="n.hs.i4">Installation and architectural integration</span></li>
+        <li><span data-i18n="n.hs.i5">Protocols created for you</span></li>
+        <li><span data-i18n="n.hs.i6">Protocol training for you, your family and your staff</span></li>
+        <li><span data-i18n="n.hs.i7">Maintenance and complete assistance</span></li>
+        <li><span data-i18n="n.hs.i8">Digital protocol software, coming soon</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow" data-i18n="n.hs.faq.eye">Frequently asked questions</p>
+        <h2 data-i18n="n.hs.faq.h">Private home spa: your questions, answered.</h2>
+      </div>
+      <div class="faq">
+        <details id="faq-1"><summary><span data-i18n="n.hs.q1">Who designs luxury private spas and recovery rooms in Spain?</span></summary><div class="ans"><p data-i18n="n.hs.a1">ELATEVE powered by Kloodos, based in Barcelona, designs luxury private spas and recovery rooms in Spain for homes and hotels. We plan the space, combine the technologies, customise the finishes and create the protocols, then train your team and support you from the first sketch to daily use. Our technology partner, Kloodos, supplies recovery technology used in elite sport, including at Manchester United.</p></div></details>
+        <details id="faq-2"><summary><span data-i18n="n.hs.q2">How much space do I need for a private spa at home?</span></summary><div class="ans"><p data-i18n="n.hs.a2">There is no fixed minimum: we design around your space, architecture and goals, from a single room to a full wellness floor. Some equipment has set requirements. For example, a K-Float dry float needs a niche about 2.5 m wide and a 700 mm doorway for delivery, and a Storm cryotherapy cabin occupies about 1.2 × 1.2 m with a height of 2.4 m. We confirm every measurement during the space-planning visit.</p></div></details>
+        <details id="faq-3"><summary><span data-i18n="n.hs.q3">Can a home spa be installed in a basement, garage or loft?</span></summary><div class="ans"><p data-i18n="n.hs.a3">Yes, in many cases. We assess each space for access, floor load, ventilation and humidity, and adapt the design to it. For instance, a filled K-Float weighs about 580 kg and needs a floor rated for 340 kg/m², and a dehumidifier is required where humidity exceeds 70%.</p></div></details>
+        <details id="faq-4"><summary><span data-i18n="n.hs.q4">Which technologies can a private home spa include?</span></summary><div class="ans"><p data-i18n="n.hs.a4">Depending on your goals and space: dry flotation, whole-body red light, cryotherapy at home, hyperbaric oxygen for wellness use, Kokoon sound-and-light pods, infrared sauna, cold plunge and compression. We combine them into protocols rather than selling single machines.</p></div></details>
+        <details id="faq-5"><summary><span data-i18n="n.hs.q5">What is a protocol, and why does it matter more than the machine?</span></summary><div class="ans"><p data-i18n="n.hs.a5">A protocol is a guided sequence that combines physical recovery and mental relaxation, for example dry float, then red light, then a Kokoon session. It decides which technology to use, in what order and for how long, so that using your spa every day is a pleasure and easy to keep up. Every ELATEVE solution includes protocols, plus training so you can follow them with confidence.</p></div></details>
+        <details id="faq-6"><summary><span data-i18n="n.hs.q6">How much does a luxury home spa cost?</span></summary><div class="ans"><p data-i18n="n.hs.a6">Every project is a tailor-made proposal, so we do not publish fixed prices. The proposal includes the space design, technologies, custom finishes, installation, protocols, training and maintenance. Book 30 minutes and we will shape it around your home.</p></div></details>
+        <details id="faq-7"><summary><span data-i18n="n.hs.q7">How long does a project take?</span></summary><div class="ans"><p data-i18n="n.hs.a7">Timelines depend on the size of the space, the technologies and any customised machines. We agree a clear schedule in your proposal. Some units are quick to install once the space is ready: a Storm cryotherapy cabin is typically assembled in one to two days.</p></div></details>
+        <details id="faq-8"><summary><span data-i18n="n.hs.q8">Can machines be customised with my colours and branding?</span></summary><div class="ans"><p data-i18n="n.hs.a8">Selected machines can be customised with exterior colours, branding and premium finishes, including metallic effects. For Manchester United’s first-team recovery suite, Kloodos created a hyperbaric chamber and a red light bed carrying the club’s branding. We confirm which options apply to your project during the design phase.</p></div></details>
+        <details id="faq-9"><summary><span data-i18n="n.hs.q9">What does the installation require?</span></summary><div class="ans"><p data-i18n="n.hs.a9">Power, water, ventilation and access vary by technology. For example, a Storm cryotherapy cabin runs on a standard electrical supply, without three-phase power, chiller or condenser; a K-Float needs a 230 V supply with a 16 A fuse, a cold-water connection and a drain. We review every requirement during the space-planning visit and coordinate with your architect or builder.</p></div></details>
+        <details id="faq-10"><summary><span data-i18n="n.hs.q10">Is it safe to have cryotherapy or a hyperbaric chamber at home?</span></summary><div class="ans"><p data-i18n="n.hs.a10">Our equipment is built to recognised standards, and every protocol includes guidance, safety checks and training. Oxy-Stack hyperbaric chambers follow EN 14931, the EU Medical Device Regulation (2017/745) and the Pressure Equipment Directive, and are used for wellness sessions under a guided protocol. If you have a health condition or any doubt, please consult your doctor before using any wellness technology.</p></div></details>
+        <details id="faq-11"><summary><span data-i18n="n.hs.q11">Who looks after maintenance and training, and do you help us keep a routine?</span></summary><div class="ans"><p data-i18n="n.hs.a11">Complete assistance is part of the proposal. We train you, your family and your household staff in every protocol, design routines that are simple to keep up, and provide maintenance and technical support after installation, with ELATEVE and Kloodos behind you. For example, Kloodos offers 24/7 support for its cryotherapy units, remotely within the day or on site within 48 hours. A digital protocol system, with guided sessions, is in development and coming soon.</p></div></details>
+        <details id="faq-12"><summary><span data-i18n="n.hs.q12">Where do you work?</span></summary><div class="ans"><p data-i18n="n.hs.a12">We are based in Barcelona and design private spas and recovery rooms across Spain and Europe, including Barcelona, the Costa Dorada and other regions. We can work with your architect, builder or interior designer, or lead the whole project.</p></div></details>
+      </div>
+    </div>
+  </section>
+  <section class="cta">
+    <div class="wrap">
+      <h2 data-i18n="n.hs.cta.h">Let’s design your private spa.</h2>
+      <p data-i18n="n.hs.cta.p">Tell us about your home and we will come back with a tailor-made proposal: space plan, technologies, finishes, protocols, training and complete assistance.</p>
+      <a class="btn btn-gold" href="mailto:team@elatevewellness.com" data-contact data-i18n="cta.book">Book 30 Minutes</a>
+    </div>
+  </section>
+    </div></section>
+<!--/PAGE:homespa-->
+
+<!--PAGE:projects-->
     <section class="page page--projects" id="page-projects"><div class="px">
   <section class="phero">
     <div class="wrap">
       <p class="eyebrow" data-i18n="p.hero.eye">Our projects · Track record</p>
       <h1 data-i18n="p.hero.h">Already trusted in the rooms that accept nothing less.</h1>
-      <p class="lead" data-i18n="p.hero.lead">Our technology and protocols are installed and running across elite sport, luxury hospitality and private medical wellness, from Premier League recovery suites to five-star spas. We specify medical-grade, clinically validated equipment only. Never consumer devices, never second-rate materials. That standard is why these names let it into their buildings.</p>
+      <p class="lead" data-i18n="n.p.lead">Our technology and protocols are installed and running across elite sport, luxury hospitality and private wellness, from Premier League recovery suites to five-star spas. We specify professional-grade, certified equipment, and design every space and protocol around the people who will use it.</p>
     </div>
   </section>
 
@@ -316,10 +475,11 @@
   <section class="band">
     <div class="wrap feature-v">
       <div class="txt">
-        <div><p class="eyebrow" data-i18n="p.mu.eye">Case in point · Manchester United FC</p><h2 data-i18n="p.mu.h">A world-first recovery suite for the first team.</h2><div class="tech"><span data-i18n="p.mu.t1">Kokoon pods</span><span data-i18n="p.mu.t2">K-Float dry float</span><span data-i18n="p.mu.t3">Oxy-Stack HBOT</span><span data-i18n="p.mu.t4">Cell-Stack Lux PBM</span><span data-i18n="p.mu.t5">Powercab cryo</span></div></div>
+        <div><p class="eyebrow" data-i18n="p.mu.eye">Case in point · Manchester United FC</p><h2 data-i18n="n.p.mu.h">A recovery suite created for Manchester United’s first team.</h2><div class="tech"><span data-i18n="p.mu.t1">Kokoon pods</span><span data-i18n="p.mu.t2">K-Float dry float</span><span data-i18n="p.mu.t3">Oxy-Stack HBOT</span><span data-i18n="p.mu.t4">Cell-Stack Lux PBM</span><span data-i18n="p.mu.t5">Powercab cryo</span></div></div>
         <div>
           <p class="muted" data-i18n="p.mu.p1">Multiple Kokoon and K-Float immersive pods, along with the full range of certified wellness technology, including Cell-Stack Lux red light therapy and Oxy-Stack HBOT, are installed in Manchester United’s state-of-the-art Recovery &amp; Performance ‘K-Suite’.</p>
-          <p class="muted" data-i18n="p.mu.p2">We designed this complete, structured and science-based journey specifically for the first team. Each player follows an adjustable, custom-made but logical journey that helps them identify what their mind and body need. Players find it fresh, engaging and effective, and linger longer in the passive recovery zone that lets them switch off and heal.</p>
+          <p class="muted" data-i18n="n.p.mu.p2">We designed this complete, structured journey specifically for the first team. Each player follows an adjustable, custom-made but logical journey that helps them identify what their mind and body need. Players find it fresh, engaging and effective, and linger longer in the passive recovery zone that lets them switch off and unwind.</p>
+          <p class="muted" data-i18n="n.p.mu.p3">Kloodos managed every stage of the project, from concept and space planning to design, construction and technology integration: the same end-to-end approach we bring to hotels and private homes.</p>
         </div>
       </div>
       <div class="pics">
@@ -370,14 +530,14 @@
           <div class="ph"><img src="/images/site/espa-hall.jpg" alt="ESPA spa interior" data-i18n-alt="p.espa.a1" loading="lazy" decoding="async"><img src="/images/site/espa-pool.jpg" alt="ESPA spa pool" data-i18n-alt="p.espa.a2" loading="lazy" decoding="async"></div>
           <span class="where" data-i18n="p.espa.w">Spa brand · worldwide</span>
           <h3>ESPA International</h3>
-          <p data-i18n="p.espa.d">Recovery technology integrated into signature spa journeys for one of the world’s leading spa brands.</p>
+          <p data-i18n="p.espa.d">Recovery technology integrated into signature spa journeys for an internationally known spa brand.</p>
           <div class="tech"><span data-i18n="p.espa.t1">Signature protocols</span><span data-i18n="p.espa.t2">Spa technology</span></div>
         </article>
         <article class="proj">
           <div class="ph"><img src="/images/site/chenot-cryo.jpg" alt="Whole-body cryotherapy chamber at Chenot" data-i18n-alt="p.chenot.a1" loading="lazy" decoding="async"><img src="/images/site/chenot-ext.jpg" alt="Chenot on the lake" data-i18n-alt="p.chenot.a2" loading="lazy" decoding="async"></div>
           <span class="where" data-i18n="p.chenot.w">Switzerland</span>
           <h3>Chenot</h3>
-          <p data-i18n="p.chenot.d">Whole-body cryotherapy for one of Europe’s best-known medical wellness destinations.</p>
+          <p data-i18n="p.chenot.d">Whole-body cryotherapy for a well-known wellness destination in Switzerland.</p>
           <div class="tech"><span data-i18n="p.chenot.t1">Whole-body cryo</span></div>
         </article>
         <article class="proj">
@@ -391,14 +551,14 @@
           <div class="ph"><img src="/images/site/pga-night.jpg" alt="PGA Catalunya wellness building at night" data-i18n-alt="p.pga.a1" loading="lazy" decoding="async"><img src="/images/site/pga-lounge.jpg" alt="PGA Catalunya lounge" data-i18n-alt="p.pga.a2" loading="lazy" decoding="async"></div>
           <span class="where" data-i18n="p.pga.w">Girona, Spain</span>
           <h3>PGA Catalunya</h3>
-          <p data-i18n="p.pga.d">Signature concepts and protocols for a leading golf and residential resort, close to home in Catalonia.</p>
+          <p data-i18n="p.pga.d">Signature concepts and protocols for a golf and residential resort, close to home in Catalonia.</p>
           <div class="tech"><span data-i18n="p.pga.t1">Signature protocols</span><span data-i18n="p.pga.t2">Recovery technology</span></div>
         </article>
         <article class="proj">
           <div class="ph"><img src="/images/site/kx-cryo.jpg" alt="Cryotherapy at KX" data-i18n-alt="p.kx.a1" loading="lazy" decoding="async"><img src="/images/site/kx-red.jpg" alt="Red light therapy at KX" data-i18n-alt="p.kx.a2" loading="lazy" decoding="async"></div>
           <span class="where" data-i18n="p.kx.w">London</span>
           <h3>KX Life &amp; KXU</h3>
-          <p data-i18n="p.kx.d">Whole-body cryotherapy and red light therapy for one of London’s most exclusive private gyms.</p>
+          <p data-i18n="p.kx.d">Whole-body cryotherapy and red light therapy for a private members’ gym in London.</p>
           <div class="tech"><span data-i18n="p.kx.t1">Whole-body cryo</span><span data-i18n="p.kx.t2">Red light therapy</span></div>
         </article>
       </div>
@@ -410,12 +570,12 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow" data-i18n="p.how.eye">How we handle a project</p>
-        <h2 data-i18n="p.how.h">A turnkey longevity floor. One contract, one partner.</h2>
-        <p class="lead" data-i18n="p.how.lead">Not a catalogue of machines. A complete longevity offer, designed for your building and installed, staffed and marketed for you.</p>
+        <h2 data-i18n="p.how.h">A turnkey wellness floor. One contract, one partner.</h2>
+        <p class="lead" data-i18n="p.how.lead">Not a catalogue of machines. A complete wellness offer, designed for your building and installed, staffed and marketed for you.</p>
       </div>
       <div class="steps six">
         <div class="step"><span class="n">01</span><h3 data-i18n="p.hs01">Concept &amp; feasibility</h3><p data-i18n="p.hs01d">We walk the space, draw the floor plan and map the guest journey before anything is ordered. Schematic drawings and advice on the logical flow and positioning of every technology.</p></div>
-        <div class="step"><span class="n">02</span><h3 data-i18n="p.hs02">Technology supply &amp; install</h3><p data-i18n="p.hs02d">15+ medical-grade modalities from a single source: whole-body cryotherapy, HBOT, red light therapy, IV and NAD+, FDA-cleared compression, EMS, dry float and more.</p></div>
+        <div class="step"><span class="n">02</span><h3 data-i18n="p.hs02">Technology supply &amp; install</h3><p data-i18n="n.p.hs02d">A wide range of professional-grade technologies from a single source: whole-body cryotherapy, hyperbaric oxygen for wellness, red light, dry float, compression, infrared sauna and more.</p></div>
         <div class="step"><span class="n">03</span><h3 data-i18n="p.hs03">Integrated protocols</h3><p data-i18n="p.hs03d">Treatments sequenced to work together, so guests stay longer, spend more and return.</p></div>
         <div class="step"><span class="n">04</span><h3 data-i18n="p.hs04">Team training &amp; certification</h3><p data-i18n="p.hs04d">Your staff trained across every modality, the what, the how, the when and the why, with ongoing education and protocol support.</p></div>
         <div class="step"><span class="n">05</span><h3 data-i18n="p.hs05">Launch &amp; commercial support</h3><p data-i18n="p.hs05d">Positioning, naming, menu design, launch assets and pricing guidance, so the floor fills from opening week.</p></div>
@@ -439,235 +599,226 @@
       </div>
       <div class="protos">
         <div class="proto">
-          <span class="eyebrow" data-i18n="p.flow.eye">Stress &amp; sleep</span>
+          <span class="eyebrow" data-i18n="n.p.flow.eye">Wind down</span>
           <h3>FLOW</h3>
-          <p class="small muted" data-i18n="p.flow.sub">Raised parasympathetic tone, altered brain states, emotional resilience and circadian balance.</p>
+          <p class="small muted" data-i18n="n.p.flow.sub">A calming sequence to wind down, switch off and sleep well.</p>
           <ol>
-            <li><span><b data-i18n="p.flow.l1b">K-Float.</b> <span data-i18n="p.flow.l1">Weightless serenity; sound-led entry slows breathing before Theta onset.</span></span></li>
-            <li><span><b data-i18n="p.flow.l2b">Kokoon.</b> <span data-i18n="p.flow.l2">Vibroacoustic and audio-visual sequencing takes the primed brain deeper into Theta.</span></span></li>
-            <li><span><b data-i18n="p.flow.l3b">Cell-Stack PBM.</b> <span data-i18n="p.flow.l3">A regenerative close: red and near-infrared light consolidates the gains.</span></span></li>
+            <li><span><b data-i18n="n.p.flow.l1b">K-Float.</b> <span data-i18n="n.p.flow.l1">Weightless rest, led in by sound.</span></span></li>
+            <li><span><b data-i18n="n.p.flow.l2b">Kokoon.</b> <span data-i18n="n.p.flow.l2">Sound, vibration and light take the relaxation deeper.</span></span></li>
+            <li><span><b data-i18n="n.p.flow.l3b">Cell-Stack PBM.</b> <span data-i18n="n.p.flow.l3">A restful close with red and near-infrared light.</span></span></li>
           </ol>
         </div>
         <div class="proto">
-          <span class="eyebrow" data-i18n="p.infin.eye">Mental clarity · ~100 min</span>
+          <span class="eyebrow" data-i18n="n.p.infin.eye">Clear head · ~100 min</span>
           <h3>Infin8</h3>
-          <p class="small muted" data-i18n="p.infin.sub">Part of our Bridge Series, pairing hands-on technique with technology to clear brain fog.</p>
+          <p class="small muted" data-i18n="n.p.infin.sub">Part of our Bridge Series, pairing hands-on technique with technology, for a clear head.</p>
           <ol>
-            <li><span><b data-i18n="p.infin.l1b">Cryo-to-Couch.</b> <span data-i18n="p.infin.l1">Local −30°C cryo with acupressure and lymphatic technique along the spine. ≈40 min</span></span></li>
-            <li><span><b data-i18n="p.infin.l2b">K-Float.</b> <span data-i18n="p.infin.l2">Assisted, guided meditation into Theta. ≈40 min</span></span></li>
-            <li><span><b data-i18n="p.infin.l3b">Whole-body PBM.</b> <span data-i18n="p.infin.l3">Delivered last by design, when the body is most receptive. ≈20 min</span></span></li>
+            <li><span><b data-i18n="n.p.infin.l1b">Cryo-to-Couch.</b> <span data-i18n="n.p.infin.l1">Local −30°C cryo with acupressure and lymphatic technique along the spine. ≈40 min</span></span></li>
+            <li><span><b data-i18n="n.p.infin.l2b">K-Float.</b> <span data-i18n="n.p.infin.l2">Assisted, guided meditation. ≈40 min</span></span></li>
+            <li><span><b data-i18n="n.p.infin.l3b">Whole-body PBM.</b> <span data-i18n="n.p.infin.l3">Delivered last by design, as a restful close. ≈20 min</span></span></li>
           </ol>
         </div>
         <div class="proto">
-          <span class="eyebrow" data-i18n="p.kund.eye">Cold therapy</span>
+          <span class="eyebrow" data-i18n="n.p.kund.eye">Cold therapy</span>
           <h3>Kundalini Cryo</h3>
-          <p class="small muted" data-i18n="p.kund.sub">Our most complete cold-therapy experience, from a 1-to-1 treatment to the full stack.</p>
+          <p class="small muted" data-i18n="n.p.kund.sub">Our most complete cold experience, from a 1-to-1 treatment to the full stack.</p>
           <ol>
-            <li><span><b data-i18n="p.kund.l1b">Local −30°C cryo + spinal technique.</b> <span data-i18n="p.kund.l1">Manual lymphatic drainage and vagus-nerve toning, stand-alone or stacked.</span></span></li>
-            <li><span><b data-i18n="p.kund.l2b">Optional whole-body cryo.</b> <span data-i18n="p.kund.l2">Add a Powercab session for the ultimate version of the experience.</span></span></li>
+            <li><span><b data-i18n="n.p.kund.l1b">Local −30°C cryo + spinal technique.</b> <span data-i18n="n.p.kund.l1">Manual lymphatic technique along the spine, stand-alone or stacked.</span></span></li>
+            <li><span><b data-i18n="n.p.kund.l2b">Optional whole-body cryo.</b> <span data-i18n="n.p.kund.l2">Add a Powercab session for the ultimate version of the experience.</span></span></li>
           </ol>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section style="background:var(--surface);border-block:1px solid var(--line)">
+    <div class="wrap two" style="align-items:center">
+      <div class="stack">
+        <p class="eyebrow" data-i18n="n.p.priv.eye">Private homes</p>
+        <h2 data-i18n="n.p.priv.h">The same approach, for your home.</h2>
+        <p class="muted" data-i18n="n.p.priv.p">Everything we do for hotels and clubs, from space planning and custom finishes to protocols, training and assistance, is available for private villas and residences, planned around your home.</p>
+        <a class="btn btn-gold" href="/private-home-spa" data-page="homespa" data-i18n="n.p.priv.a">Discover the private home spa</a>
+      </div>
+      <img src="/images/site/home-spa-concept.jpg" alt="Concept visualisation of a luxury private home spa with red light beds, a cryotherapy cabin and an infrared sauna" data-i18n-alt="n.p.priv.alt" loading="lazy" decoding="async" style="width:100%;aspect-ratio:4/3;object-fit:cover">
     </div>
   </section>
 
   <section class="cta">
     <div class="wrap">
-      <h2 data-i18n="p.cta.h">Your property could be the next project.</h2>
-      <p data-i18n="p.cta.p">Book a 30-minute discovery call. We will tell you which footprint, technology and protocols fit your building.</p>
+      <h2 data-i18n="n.p.cta.h">Your property or home could be the next project.</h2>
+      <p data-i18n="n.p.cta.p">Book a 30-minute discovery call. We will tell you which space plan, technologies and protocols fit your building or home.</p>
       <a class="btn btn-gold" href="mailto:team@elatevewellness.com" data-contact data-i18n="cta.book">Book 30 Minutes</a>
     </div>
   </section>
     </div></section>
+<!--/PAGE:projects-->
 
-    <!-- ==================== BLOG PAGE ==================== -->
-    <section class="page page--blog" id="page-blog">
-      <div class="blog-hero">
-        <p class="section-eyebrow" data-i18n="blog.eyebrow">The Journal</p>
-        <h1 class="page-title" data-i18n="blog.title">Field Notes from the Team</h1>
-        <p class="page-sub" data-i18n="blog.sub">Our own notes on the longevity technology we test, run and get asked about. What works, what is hype, and what just landed on the market.</p>
-      </div>
-      <div class="blog-grid" id="blogGrid"></div>
-      <div class="blog-article" id="blogArticle" style="display:none;">
-        <div class="blog-article-inner">
-          <button class="blog-article-back" id="blogBack" data-i18n="blog.back">&larr; Back to Journal</button>
-          <div class="blog-article-meta">
-            <span class="blog-article-tag" id="articleTag"></span>
-            <span class="blog-article-date" id="articleDate"></span>
-            <span class="blog-article-read" id="articleRead"></span>
-          </div>
-          <h1 class="blog-article-title" id="articleTitle"></h1>
-          <div class="blog-article-body" id="articleBody"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== MACHINERY PAGE ==================== -->
+<!--PAGE:machinery-->
     <section class="page page--machinery" id="page-machinery"><div class="px">
   <section class="phero">
     <div class="wrap">
-      <p class="eyebrow" data-i18n="m.hero.eye">See it for yourself · The machinery</p>
-      <h1 data-i18n="m.hero.h">Nine medical-grade technologies, chosen to work together.</h1>
-      <p class="lead" data-i18n="m.hero.lead">Every machine we install is medical grade and clinically validated, and specified with doctors, physiologists and sports scientists. Here is why each one is in demand, what it does, and the details your engineers will ask about.</p>
-      <div class="index"><button type="button" data-jump="m-cryo"><b>01</b><span data-i18n="m.cryo.n">Whole-body cryotherapy</span></button><button type="button" data-jump="m-hbot"><b>02</b><span data-i18n="m.hbot.n">Hyperbaric oxygen therapy</span></button><button type="button" data-jump="m-pbm"><b>03</b><span data-i18n="m.pbm.n">Photobiomodulation</span></button><button type="button" data-jump="m-float"><b>04</b><span data-i18n="m.float.n">Dry flotation</span></button><button type="button" data-jump="m-kokoon"><b>05</b><span data-i18n="m.kokoon.n">Nervous system pods</span></button><button type="button" data-jump="m-plunge"><b>06</b><span data-i18n="m.plunge.n">Cold plunge</span></button><button type="button" data-jump="m-compression"><b>07</b><span data-i18n="m.compression.n">Compression therapy</span></button><button type="button" data-jump="m-ihht"><b>08</b><span data-i18n="m.ihht.n">IHHT</span></button><button type="button" data-jump="m-sauna"><b>09</b><span data-i18n="m.sauna.n">Infrared sauna</span></button></div>
+      <p class="eyebrow" data-i18n="n.m.eye">See it for yourself · The machinery</p>
+      <h1 data-i18n="n.m.h">Nine technologies, combined into protocols.</h1>
+      <p class="lead" data-i18n="n.m.lead">We do not sell machines in isolation. Each technology below is chosen for what it adds to a protocol: physical recovery, mental relaxation, or both. Here are the details your architect and engineers will ask about.</p>
+      <div class="index"><button type="button" data-jump="m-cryo"><b>01</b><span data-i18n="n.m.cryo.n">Whole-body cryotherapy</span></button><button type="button" data-jump="m-hbot"><b>02</b><span data-i18n="n.m.hbot.n">Hyperbaric oxygen (wellness)</span></button><button type="button" data-jump="m-pbm"><b>03</b><span data-i18n="n.m.pbm.n">Red light (photobiomodulation)</span></button><button type="button" data-jump="m-float"><b>04</b><span data-i18n="n.m.float.n">Dry flotation</span></button><button type="button" data-jump="m-kokoon"><b>05</b><span data-i18n="n.m.kokoon.n">Kokoon pod</span></button><button type="button" data-jump="m-plunge"><b>06</b><span data-i18n="n.m.plunge.n">Cold plunge</span></button><button type="button" data-jump="m-compression"><b>07</b><span data-i18n="n.m.compression.n">Compression</span></button><button type="button" data-jump="m-ihht"><b>08</b><span data-i18n="n.m.ihht.n">Intermittent hypoxia-hyperoxia (IHHT)</span></button><button type="button" data-jump="m-sauna"><b>09</b><span data-i18n="n.m.sauna.n">Infrared sauna</span></button></div>
     </div>
   </section>
 
   <div class="wrap"><div class="mgrid">
     <article class="mcard" id="m-cryo">
-      <div class="mc-photo"><img src="/images/site/m-cryo-site.jpg" alt="Powercab Performance · Storm" data-i18n-alt="m.cryo.alt" loading="lazy" decoding="async"></div>
+      <div class="mc-photo"><img src="/images/site/m-cryo-site.jpg" alt="Whole-body cryotherapy cabin (Powercab and Storm) for hotel recovery suites and home wellness rooms" data-i18n-alt="n.m.cryo.alt" loading="lazy" decoding="async"></div>
       <div class="mc-body">
-        <div class="mc-head"><span class="mc-num">01</span><h3 data-i18n="m.cryo.n">Whole-body cryotherapy</h3><p class="mc-brand">Powercab Performance · Storm</p><p class="mc-tag" data-i18n="m.cryo.tag">Three minutes at −110°C.</p></div>
-        <div class="trend"><span class="eyebrow" data-i18n="m.trendlbl">Why it’s trending</span><p data-i18n="m.cryo.trend">Cold has become the most visible recovery ritual of the decade, from elite sport to members’ clubs. The global cryotherapy market reached about $366m in 2025 and keeps growing around 5% a year, led by electric cryochambers.</p><span class="src" data-i18n="m.cryo.src">Source: IMARC Group, Cryotherapy Market 2026–2034</span></div>
-        <div class="mc-sec"><h4 data-i18n="m.doeslbl">What it does</h4><p data-i18n="m.cryo.does">An electric cold chamber surrounds the body with dry air at −110°C for two to three minutes. Guests report less muscle soreness and inflammation, a lift in energy and mood, and better sleep. One client per session, tailored programme per client.</p></div>
-        <dl class="spec"><div><dt data-i18n="m.cryo.s1k">Chamber temp</dt><dd data-i18n="m.cryo.s1v">−110°C nominal</dd></div><div><dt data-i18n="m.cryo.s2k">Session</dt><dd data-i18n="m.cryo.s2v">3 min · 1 guest</dd></div><div><dt data-i18n="m.cryo.s3k">Cooling</dt><dd data-i18n="m.cryo.s3v">850 W @ −110°C</dd></div><div><dt data-i18n="m.cryo.s4k">Power</dt><dd data-i18n="m.cryo.s4v">3.5 / 4.5 kW, 400 V 3ph</dd></div><div><dt data-i18n="m.cryo.s5k">Unit size</dt><dd data-i18n="m.cryo.s5v">0.6 × 1.0 × 1.3 m</dd></div><div><dt data-i18n="m.cryo.s6k">Standards</dt><dd data-i18n="m.cryo.s6v">EN 378 · PED 2014/68/EU</dd></div></dl>
-        <div class="mc-sec"><h4 data-i18n="m.edgelbl">What sets ours apart</h4><ul><li data-i18n="m.cryo.e1">Fully electric: no liquid nitrogen, no gas cylinders, no hazardous handling on site.</li><li data-i18n="m.cryo.e2">Storm is plug-and-play, with no chiller or condenser install required.</li><li data-i18n="m.cryo.e3">Routine servicing only: no gas refills, no consumables.</li></ul></div>
-        <div class="m-foot"><span class="pill gold" data-i18n-html="m.cryo.f1"><b>5 months</b> modelled payback (Storm)</span><span class="pill" data-i18n-html="m.cryo.f2">Installed at Manchester United, Chenot, Bürgenstock, KX</span></div>
+        <div class="mc-head"><span class="mc-num">01</span><h3 data-i18n="n.m.cryo.n">Whole-body cryotherapy</h3><p class="mc-brand">Powercab Performance · Storm</p><p class="mc-tag" data-i18n="n.m.cryo.tag">A short, dry-cold session at −110°C.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.doeslbl">What it does</h4><p data-i18n="n.m.cryo.does">An electric cold cabin surrounds the body with dry air at down to −110°C for a short, invigorating session: no water, no shower, no changing. One guest per session, with programmes tailored to each guest. It also makes a compact option for cryotherapy at home.</p></div>
+        <dl class="spec"><div><dt data-i18n="n.m.cryo.s1k">Temperature</dt><dd data-i18n="n.m.cryo.s1v">Down to −110°C</dd></div><div><dt data-i18n="n.m.cryo.s2k">Storm size</dt><dd data-i18n="n.m.cryo.s2v">1.2 × 1.2 × 2.4 m</dd></div><div><dt data-i18n="n.m.cryo.s3k">Powercab size</dt><dd data-i18n="n.m.cryo.s3v">1.89 × 1.28 × 2.37 m</dd></div><div><dt data-i18n="n.m.cryo.s4k">Storm power</dt><dd data-i18n="n.m.cryo.s4v">Standard supply, no three-phase</dd></div><div><dt data-i18n="n.m.cryo.s5k">Control</dt><dd data-i18n="n.m.cryo.s5v">Integrated iPad · Storm app</dd></div><div><dt data-i18n="n.m.cryo.s6k">Warranty</dt><dd data-i18n="n.m.cryo.s6v">Storm 3 years · Powercab 2</dd></div></dl>
+        <div class="trend"><span class="eyebrow" data-i18n="n.m.pairlbl">In a protocol</span><p data-i18n="n.m.cryo.pair">Often placed after a warm-up (sauna or compression) and before red light or Kokoon.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.edgelbl">Good to know</h4><ul><li data-i18n="n.m.cryo.e1">Fully electric: no liquid nitrogen or gas cylinders to handle on site.</li><li data-i18n="n.m.cryo.e2">Storm is plug-and-play, with no chiller or condenser, typically assembled in 1–2 days.</li><li data-i18n="n.m.cryo.e3">Automatic night drying cycle, remote diagnostics and 24/7 support.</li></ul></div>
+        <div class="m-foot"><span class="pill" data-i18n-html="n.m.cryo.f1">Already running at Manchester United, Chenot, Bürgenstock, KX</span></div>
       </div>
     </article>
     <article class="mcard" id="m-hbot">
-      <div class="mc-photo"><img src="/images/site/m-hbot.jpg" alt="Oxy-Stack 1S · ONE · VIP · 2 / 2 LUX" data-i18n-alt="m.hbot.alt" loading="lazy" decoding="async" class="contain"></div>
+      <div class="mc-photo"><img src="/images/site/m-hbot.jpg" alt="Oxy-Stack hyperbaric chamber with a reclining leather chair, for wellness use in hotels and private homes" data-i18n-alt="n.m.hbot.alt" loading="lazy" decoding="async" class="contain"></div>
       <div class="mc-body">
-        <div class="mc-head"><span class="mc-num">02</span><h3 data-i18n="m.hbot.n">Hyperbaric oxygen therapy</h3><p class="mc-brand">Oxy-Stack 1S · ONE · VIP · 2 / 2 LUX</p><p class="mc-tag" data-i18n="m.hbot.tag">Oxygen under pressure, in a lounger.</p></div>
-        <div class="trend"><span class="eyebrow" data-i18n="m.trendlbl">Why it’s trending</span><p data-i18n="m.hbot.trend">Once confined to hospitals, HBOT is now the machine longevity guests ask about first, and a regular subject in mainstream wellness media. It is also one of the highest earners per square metre on a wellness floor.</p></div>
-        <div class="mc-sec"><h4 data-i18n="m.doeslbl">What it does</h4><p data-i18n="m.hbot.does">Breathing concentrated oxygen at 2 to 2.5 atmospheres dissolves far more oxygen into the blood plasma, supporting recovery, tissue repair and energy. Sessions run 60 to 90 minutes, fully automated: pressure profile, oxygen delivery and timing.</p></div>
-        <dl class="spec"><div><dt data-i18n="m.hbot.s1k">Pressure</dt><dd data-i18n="m.hbot.s1v">2–2.5 ATA</dd></div><div><dt data-i18n="m.hbot.s2k">Capacity</dt><dd data-i18n="m.hbot.s2v">1 or 2 guests</dd></div><div><dt data-i18n="m.hbot.s3k">Session</dt><dd data-i18n="m.hbot.s3v">60–90 min</dd></div><div><dt data-i18n="m.hbot.s4k">1S footprint</dt><dd data-i18n="m.hbot.s4v">1.83 × 1.43 × 1.99 m</dd></div><div><dt data-i18n="m.hbot.s5k">Masks</dt><dd data-i18n="m.hbot.s5v">Medical BIBS (Dräger)</dd></div><div><dt data-i18n="m.hbot.s6k">Standards</dt><dd data-i18n="m.hbot.s6v">EN 14931 · MDR 2017/745 · PED</dd></div></dl>
-        <div class="mc-sec"><h4 data-i18n="m.edgelbl">What sets ours apart</h4><ul><li data-i18n="m.hbot.e1">Medical-grade stainless steel (AISI 316/304) valves and piping, where much of the market uses galvanised steel and PU hose.</li><li data-i18n="m.hbot.e2">Fail-safe valve positioners, and the session ends automatically if the operator misses a check-in within 10 seconds.</li><li data-i18n="m.hbot.e3">Reclining heated leather lounger with whole-body massage, custom RAL colours, optional SONIC immersive audio.</li></ul></div>
-        <div class="m-foot"><span class="pill gold" data-i18n-html="m.hbot.f1"><b>6–8 months</b> modelled payback</span><span class="pill" data-i18n-html="m.hbot.f2">Installed at Manchester United’s K-Suite, Soho House, Rebase</span></div>
+        <div class="mc-head"><span class="mc-num">02</span><h3 data-i18n="n.m.hbot.n">Hyperbaric oxygen (wellness)</h3><p class="mc-brand">Oxy-Stack 1S · ONE · VIP · 2 / 2 LUX</p><p class="mc-tag" data-i18n="n.m.hbot.tag">A spacious, comfortable chamber.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.doeslbl">What it does</h4><p data-i18n="n.m.hbot.does">Guided wellness sessions in a pressurised chamber, breathing concentrated oxygen through a mask at 2–2.5 ATA. Each chamber has a reclining electric chair, leather upholstery and room to watch a film, listen to music or simply rest. Pressure profiles and safety checks are automated, and the same chambers suit a private hyperbaric chamber at home.</p></div>
+        <dl class="spec"><div><dt data-i18n="n.m.hbot.s1k">Pressure</dt><dd data-i18n="n.m.hbot.s1v">2–2.5 ATA</dd></div><div><dt data-i18n="n.m.hbot.s2k">Capacity</dt><dd data-i18n="n.m.hbot.s2v">1 or 2 guests</dd></div><div><dt data-i18n="n.m.hbot.s3k">Standards</dt><dd data-i18n="n.m.hbot.s3v">EN 14931 · MDR (EU) 2017/745 · PED</dd></div><div><dt data-i18n="n.m.hbot.s4k">1S footprint</dt><dd data-i18n="n.m.hbot.s4v">1.83 × 1.43 × 1.99 m</dd></div><div><dt data-i18n="n.m.hbot.s5k">Masks</dt><dd data-i18n="n.m.hbot.s5v">Medical BIBS (Dräger)</dd></div><div><dt data-i18n="n.m.hbot.s6k">Safety</dt><dd data-i18n="n.m.hbot.s6v">Fire suppression · automated checks</dd></div></dl>
+        <div class="trend"><span class="eyebrow" data-i18n="n.m.pairlbl">In a protocol</span><p data-i18n="n.m.hbot.pair">Pairs well with a Kokoon session or red light afterwards, to keep the calm going.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.edgelbl">Good to know</h4><ul><li data-i18n="n.m.hbot.e1">Built to EN 14931 and the Pressure Equipment Directive, and certified under the EU Medical Device Regulation.</li><li data-i18n="n.m.hbot.e2">Stainless-steel (AISI 316/304) valves and piping, with fail-safe valve positioners.</li><li data-i18n="n.m.hbot.e3">Reclining heated leather chair with whole-body massage and optional SONIC immersive audio.</li></ul></div>
+        <div class="m-foot"><span class="pill" data-i18n-html="n.m.hbot.f1">Already running at Manchester United’s K-Suite, Soho House, Rebase</span></div>
       </div>
     </article>
     <article class="mcard" id="m-pbm">
-      <div class="mc-photo"><img src="/images/site/bamford-pbm.jpg" alt="Cell-Stack Lux" data-i18n-alt="m.pbm.alt" loading="lazy" decoding="async"></div>
+      <div class="mc-photo"><img src="/images/site/bamford-pbm.jpg" alt="Cell-Stack whole-body red light bed in a spa treatment room, for hotels and private home wellness rooms" data-i18n-alt="n.m.pbm.alt" loading="lazy" decoding="async"></div>
       <div class="mc-body">
-        <div class="mc-head"><span class="mc-num">03</span><h3 data-i18n="m.pbm.n">Photobiomodulation</h3><p class="mc-brand">Cell-Stack Lux</p><p class="mc-tag" data-i18n="m.pbm.tag">Whole-body light, dosed by the joule.</p></div>
-        <div class="trend"><span class="eyebrow" data-i18n="m.trendlbl">Why it’s trending</span><p data-i18n="m.pbm.trend">Red light has moved from dermatology into whole-body recovery and longevity. Guests now arrive asking for it by name and tracking the effect on their Whoop or Oura.</p></div>
-        <div class="mc-sec"><h4 data-i18n="m.doeslbl">What it does</h4><p data-i18n="m.pbm.does">Red (660 nm) and near-infrared (850 nm) light is absorbed by the mitochondria, raising cellular energy, reducing inflammation and speeding recovery. Short sessions, no downtime, and the perfect close to almost any protocol.</p></div>
-        <dl class="spec"><div><dt data-i18n="m.pbm.s1k">LEDs</dt><dd data-i18n="m.pbm.s1v">10,000</dd></div><div><dt data-i18n="m.pbm.s2k">Wavelengths</dt><dd data-i18n="m.pbm.s2v">660 / 850 nm</dd></div><div><dt data-i18n="m.pbm.s3k">Irradiance</dt><dd data-i18n="m.pbm.s3v">10–60 mW/cm²</dd></div><div><dt data-i18n="m.pbm.s4k">Session</dt><dd data-i18n="m.pbm.s4v">1–40 min (avg 20)</dd></div><div><dt data-i18n="m.pbm.s5k">Lux size</dt><dd data-i18n="m.pbm.s5v">1.2 × 2.2 × 1.0 m</dd></div><div><dt data-i18n="m.pbm.s6k">Power</dt><dd data-i18n="m.pbm.s6v">220 V · 2,000 W</dd></div></dl>
-        <div class="mc-sec"><h4 data-i18n="m.edgelbl">What sets ours apart</h4><ul><li data-i18n="m.pbm.e1">The only doctor-led and developed whole-body PBM bed: set an exact time or an exact dose, and the bed calculates the other.</li><li data-i18n="m.pbm.e2">Molecular hydrogen and negative-ion delivery through a contoured silicone mattress.</li><li data-i18n="m.pbm.e3">Splits top and bottom to pass narrow doorways; can auto-match run time to an IHHT cycle.</li></ul></div>
-        <div class="m-foot"><span class="pill gold" data-i18n-html="m.pbm.f1"><b>6 months</b> modelled payback</span><span class="pill" data-i18n-html="m.pbm.f2">Installed at Manchester United’s K-Suite</span><a class="pill link" href="#m-ihht" data-jump="m-ihht" data-i18n-html="m.pbm.f3">Pairs with IHHT <b>→ see 08</b></a></div>
+        <div class="mc-head"><span class="mc-num">03</span><h3 data-i18n="n.m.pbm.n">Red light (photobiomodulation)</h3><p class="mc-brand">Cell-Stack Lux · gEN2</p><p class="mc-tag" data-i18n="n.m.pbm.tag">Whole-body light, dosed by the joule.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.doeslbl">What it does</h4><p data-i18n="n.m.pbm.does">Whole-body red (660 nm) and near-infrared (850 nm) light in a sculpted bed with a soft silicone mattress, with no blue light and zero flicker. Set an exact dose in Joules, or choose a session time and the bed calculates the other. Irradiance and pulsed or continuous modes are selectable, and several protocols can be saved.</p></div>
+        <dl class="spec"><div><dt data-i18n="n.m.pbm.s1k">Wavelengths</dt><dd data-i18n="n.m.pbm.s1v">660 / 850 nm</dd></div><div><dt data-i18n="n.m.pbm.s2k">Session</dt><dd data-i18n="n.m.pbm.s2v">5–30 min</dd></div><div><dt data-i18n="n.m.pbm.s3k">Lux size</dt><dd data-i18n="n.m.pbm.s3v">2.22 × 1.07 × 1.0 m</dd></div><div><dt data-i18n="n.m.pbm.s4k">Power</dt><dd data-i18n="n.m.pbm.s4v">220 V · 9.5 A · 2,000 W</dd></div><div><dt data-i18n="n.m.pbm.s5k">Irradiance</dt><dd data-i18n="n.m.pbm.s5v">6 selectable settings</dd></div><div><dt data-i18n="n.m.pbm.s6k">Warranty</dt><dd data-i18n="n.m.pbm.s6v">2 years</dd></div></dl>
+        <div class="trend"><span class="eyebrow" data-i18n="n.m.pairlbl">In a protocol</span><p data-i18n="n.m.pbm.pair">Works as a restful closing step, or before Kokoon or dry float.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.edgelbl">Good to know</h4><ul><li data-i18n="n.m.pbm.e1">Negative-ion delivery through a contoured silicone mattress.</li><li data-i18n="n.m.pbm.e2">The bed can be dismantled to pass through small doorways and spaces.</li><li data-i18n="n.m.pbm.e3">FDA cleared, with an optional SONIC sound system and soundtracks made for the bed.</li></ul></div>
+        <div class="m-foot"><span class="pill" data-i18n-html="n.m.pbm.f1">Already running at Manchester United’s K-Suite</span><a class="pill link" href="#m-ihht" data-jump="m-ihht" data-i18n-html="n.m.pbm.f2">Pairs with IHHT <b>→ see 08</b></a></div>
       </div>
     </article>
     <article class="mcard" id="m-float">
-      <div class="mc-photo"><img src="/images/site/m-float2.jpg" alt="K-Float · Theta-Float" data-i18n-alt="m.float.alt" loading="lazy" decoding="async"></div>
+      <div class="mc-photo"><img src="/images/site/m-float2.jpg" alt="K-Float dry flotation bed for hotel spas and private home wellness rooms" data-i18n-alt="n.m.float.alt" loading="lazy" decoding="async"></div>
       <div class="mc-body">
-        <div class="mc-head"><span class="mc-num">04</span><h3 data-i18n="m.float.n">Dry flotation</h3><p class="mc-brand">K-Float · Theta-Float</p><p class="mc-tag" data-i18n="m.float.tag">Weightless, without getting wet.</p></div>
-        <div class="trend"><span class="eyebrow" data-i18n="m.trendlbl">Why it’s trending</span><p data-i18n="m.float.trend">Stress and sleep are the top reasons guests book wellness today. Dry float delivers deep rest in a single session, without the showers, salt and water handling of a float tank.</p></div>
-        <div class="mc-sec"><h4 data-i18n="m.doeslbl">What it does</h4><p data-i18n="m.float.does">The guest lies clothed on a warm, water-filled membrane and sinks into weightlessness. Sound, light and massage combine to shift the brain from alpha/beta to theta, the state usually reached only in deep meditation.</p></div>
-        <dl class="spec"><div><dt data-i18n="m.float.s1k">Footprint</dt><dd data-i18n="m.float.s1v">~2 m²</dd></div><div><dt data-i18n="m.float.s2k">Power</dt><dd data-i18n="m.float.s2v">230 V · 2,500 W</dd></div><div><dt data-i18n="m.float.s3k">Filled weight</dt><dd data-i18n="m.float.s3v">580 kg (350 L)</dd></div><div><dt data-i18n="m.float.s4k">Water</dt><dd data-i18n="m.float.s4v">½″ cold tap</dd></div><div><dt data-i18n="m.float.s5k">Min. door</dt><dd data-i18n="m.float.s5v">70 cm</dd></div><div><dt data-i18n="m.float.s6k">Massage</dt><dd data-i18n="m.float.s6v">20 jets</dd></div></dl>
-        <div class="mc-sec"><h4 data-i18n="m.edgelbl">What sets ours apart</h4><ul><li data-i18n="m.float.e1">No water contact, no wet changing rooms, no chemical treatment.</li><li data-i18n="m.float.e2">SONIC immersive audio built in, for guided meditation and breathwork.</li></ul></div>
-        <div class="m-foot"><span class="pill" data-i18n-html="m.float.f1">Installed at Manchester United’s K-Suite</span></div>
+        <div class="mc-head"><span class="mc-num">04</span><h3 data-i18n="n.m.float.n">Dry flotation</h3><p class="mc-brand">K-Float</p><p class="mc-tag" data-i18n="n.m.float.tag">Weightless, without getting wet.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.doeslbl">What it does</h4><p data-i18n="n.m.float.does">Lie clothed on a warm, water-filled membrane and float, weightless and dry. Optional SONIC sound with specially composed soundtracks, a Multi-Aura light module and dry aqua massage settings are designed to encourage deep relaxation and a meditative state.</p></div>
+        <dl class="spec"><div><dt data-i18n="n.m.float.s1k">Footprint</dt><dd data-i18n="n.m.float.s1v">2.40 × 1.09 m</dd></div><div><dt data-i18n="n.m.float.s2k">Height</dt><dd data-i18n="n.m.float.s2v">620 / 850 mm</dd></div><div><dt data-i18n="n.m.float.s3k">Power</dt><dd data-i18n="n.m.float.s3v">230 V · 2,500 W · 16 A</dd></div><div><dt data-i18n="n.m.float.s4k">Filled weight</dt><dd data-i18n="n.m.float.s4v">580 kg (350 L)</dd></div><div><dt data-i18n="n.m.float.s5k">Water</dt><dd data-i18n="n.m.float.s5v">½″ cold tap + floor drain</dd></div><div><dt data-i18n="n.m.float.s6k">Min. door</dt><dd data-i18n="n.m.float.s6v">70 cm</dd></div></dl>
+        <div class="trend"><span class="eyebrow" data-i18n="n.m.pairlbl">In a protocol</span><p data-i18n="n.m.float.pair">A natural first or last step: before red light, or before Kokoon to deepen the calm.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.edgelbl">Good to know</h4><ul><li data-i18n="n.m.float.e1">No water contact and no wet changing area.</li><li data-i18n="n.m.float.e2">Plan for a niche at least 2.5 m wide and a floor rated for 340 kg/m².</li><li data-i18n="n.m.float.e3">A dehumidifier is required where humidity exceeds 70%.</li></ul></div>
+        <div class="m-foot"><span class="pill" data-i18n-html="n.m.float.f1">Already running at Manchester United’s K-Suite</span></div>
       </div>
     </article>
     <article class="mcard" id="m-kokoon">
-      <div class="mc-photo"><img src="/images/site/m-kokoon.jpg" alt="Kokoon · Kokoon Mini" data-i18n-alt="m.kokoon.alt" loading="lazy" decoding="async"></div>
+      <div class="mc-photo"><img src="/images/site/m-kokoon.jpg" alt="Kokoon relaxation pod in oak and wool, with sound, light and vibration" data-i18n-alt="n.m.kokoon.alt" loading="lazy" decoding="async"></div>
       <div class="mc-body">
-        <div class="mc-head"><span class="mc-num">05</span><h3 data-i18n="m.kokoon.n">Nervous system pods</h3><p class="mc-brand">Kokoon · Kokoon Mini</p><p class="mc-tag" data-i18n="m.kokoon.tag">A sanctuary for deep recovery.</p></div>
-        <div class="trend"><span class="eyebrow" data-i18n="m.trendlbl">Why it’s trending</span><p data-i18n="m.kokoon.trend">Nervous system regulation is the new centre of longevity: burnout, sleep and stress resilience are what executive guests want fixed, and it is the foundation of our whole approach.</p></div>
-        <div class="mc-sec"><h4 data-i18n="m.doeslbl">What it does</h4><p data-i18n="m.kokoon.does">A private, acoustically dark pod combining vibroacoustic therapy, immersive sound, light and visuals to shift the body into a parasympathetic state. Every session is programmable. Kokoon Mini brings the same protocols to a portable mat for suites, events and pop-ups.</p></div>
-        <dl class="spec"><div><dt data-i18n="m.kokoon.s1k">Session</dt><dd data-i18n="m.kokoon.s1v">20–60 min</dd></div><div><dt data-i18n="m.kokoon.s2k">Materials</dt><dd data-i18n="m.kokoon.s2v">Oak, wool, natural</dd></div><div><dt data-i18n="m.kokoon.s3k">Mini kits</dt><dd data-i18n="m.kokoon.s3v">1, 2 or 4 guests</dd></div></dl>
-        <div class="mc-sec"><h4 data-i18n="m.edgelbl">What sets ours apart</h4><ul><li data-i18n="m.kokoon.e1">Designed and manufactured by Kloodos: the same technology built for Manchester United’s first-team K-Suite.</li><li data-i18n="m.kokoon.e2">Soundtracks composed in-house by our scientific and composer team.</li><li data-i18n="m.kokoon.e3">Low maintenance: no consumables, only software and protocol updates.</li></ul></div>
-        
+        <div class="mc-head"><span class="mc-num">05</span><h3 data-i18n="n.m.kokoon.n">Kokoon pod</h3><p class="mc-brand">Kokoon</p><p class="mc-tag" data-i18n="n.m.kokoon.tag">A sanctuary of sound, light and vibration.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.doeslbl">What it does</h4><p data-i18n="n.m.kokoon.does">A private, darkened and acoustically balanced pod in oak and wool that combines low-frequency vibration, composed soundscapes with layered frequencies and binaural beats, and flowing light. Programmes include Relax &amp; unwind, Focus &amp; visualise and Refresh &amp; re-engage; sessions typically last 20–60 minutes.</p></div>
+        <dl class="spec"><div><dt data-i18n="n.m.kokoon.s1k">Session</dt><dd data-i18n="n.m.kokoon.s1v">20–60 min</dd></div><div><dt data-i18n="n.m.kokoon.s2k">Materials</dt><dd data-i18n="n.m.kokoon.s2v">Oak and wool</dd></div><div><dt data-i18n="n.m.kokoon.s3k">Programmes</dt><dd data-i18n="n.m.kokoon.s3v">Relax · Focus · Refresh</dd></div></dl>
+        <div class="trend"><span class="eyebrow" data-i18n="n.m.pairlbl">In a protocol</span><p data-i18n="n.m.kokoon.pair">The relaxation step in many protocols: after heat, cold or red light.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.edgelbl">Good to know</h4><ul><li data-i18n="n.m.kokoon.e1">Created by Kloodos with and for Manchester United’s first-team recovery suite.</li><li data-i18n="n.m.kokoon.e2">Stands alone or as part of a suite with dry float, red light, hyperbaric oxygen and cryotherapy.</li><li data-i18n="n.m.kokoon.e3">Suited to hotels, spas, sports facilities, workplaces and private residences.</li></ul></div>
+        <div class="m-foot"><span class="pill" data-i18n-html="n.m.kokoon.f1">Already running in Manchester United’s first-team recovery suite</span></div>
       </div>
     </article>
     <article class="mcard" id="m-plunge">
-      <div class="mc-photo"><img src="/images/site/rebase-thermal.jpg" alt="Kooled · Original Pro · XL Pro · Dual" data-i18n-alt="m.plunge.alt" loading="lazy" decoding="async"></div>
+      <div class="mc-photo"><img src="/images/site/rebase-thermal.jpg" alt="Kooled handmade cold plunge tubs in stainless steel and red cedar" data-i18n-alt="n.m.plunge.alt" loading="lazy" decoding="async"></div>
       <div class="mc-body">
-        <div class="mc-head"><span class="mc-num">06</span><h3 data-i18n="m.plunge.n">Cold plunge</h3><p class="mc-brand">Kooled · Original Pro · XL Pro · Dual</p><p class="mc-tag" data-i18n="m.plunge.tag">Spa-scale ice baths.</p></div>
-        <div class="trend"><span class="eyebrow" data-i18n="m.trendlbl">Why it’s trending</span><p data-i18n="m.plunge.trend">Contrast therapy is the social ritual of modern wellness. Venues now schedule guided hot-and-cold sessions, and the plunge is the photo guests share.</p><span class="src" data-i18n="m.plunge.src">Source: Global Wellness Institute, Hydrothermal Initiative trends 2026</span></div>
-        <div class="mc-sec"><h4 data-i18n="m.doeslbl">What it does</h4><p data-i18n="m.plunge.does">Cold immersion at a temperature you choose, for a short, sharp reset: circulation, alertness and recovery, paired with sauna for contrast.</p></div>
-        <dl class="spec"><div><dt data-i18n="m.plunge.s1k">Temperature</dt><dd data-i18n="m.plunge.s1v">0–10°C selectable</dd></div><div><dt data-i18n="m.plunge.s2k">Materials</dt><dd data-i18n="m.plunge.s2v">316 steel + red cedar</dd></div><div><dt data-i18n="m.plunge.s3k">Sanitation</dt><dd data-i18n="m.plunge.s3v">24/7 filtration, UV + ozone</dd></div><div><dt data-i18n="m.plunge.s4k">Original Pro</dt><dd data-i18n="m.plunge.s4v">1300 × 1370 mm</dd></div><div><dt data-i18n="m.plunge.s5k">Dual (2 ppl)</dt><dd data-i18n="m.plunge.s5v">1740 × 1650 mm</dd></div><div><dt data-i18n="m.plunge.s6k">Plant</dt><dd data-i18n="m.plunge.s6v">Under the step</dd></div></dl>
-        <div class="mc-sec"><h4 data-i18n="m.edgelbl">What sets ours apart</h4><ul><li data-i18n="m.plunge.e1">British, handmade and commercial grade, with continuous ice generation.</li><li data-i18n="m.plunge.e2">No separate plant room; optional mains plumbing, auto-chlorination and dosing for heavy use.</li></ul></div>
-        <div class="m-foot"><span class="pill" data-i18n-html="m.plunge.f1">Installed at Soho House, Rebase</span></div>
+        <div class="mc-head"><span class="mc-num">06</span><h3 data-i18n="n.m.plunge.n">Cold plunge</h3><p class="mc-brand">Kooled</p><p class="mc-tag" data-i18n="n.m.plunge.tag">Spa-scale ice baths.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.doeslbl">What it does</h4><p data-i18n="n.m.plunge.does">Cold immersion at a temperature you choose between 1 and 6°C, shown on a smart touch-screen. Stainless-steel interior and red cedar exterior, handmade in the UK, with continuous filtration, UV and ozone water care.</p></div>
+        <dl class="spec"><div><dt data-i18n="n.m.plunge.s1k">Temperature</dt><dd data-i18n="n.m.plunge.s1v">1–6°C selectable</dd></div><div><dt data-i18n="n.m.plunge.s2k">Materials</dt><dd data-i18n="n.m.plunge.s2v">316 steel + red cedar</dd></div><div><dt data-i18n="n.m.plunge.s3k">Water care</dt><dd data-i18n="n.m.plunge.s3v">24/7 filtration, UV + ozone</dd></div><div><dt data-i18n="n.m.plunge.s4k">Models</dt><dd data-i18n="n.m.plunge.s4v">Single · Large · Dual</dd></div><div><dt data-i18n="n.m.plunge.s5k">Plant</dt><dd data-i18n="n.m.plunge.s5v">Under the step</dd></div><div><dt data-i18n="n.m.plunge.s6k">Warranty</dt><dd data-i18n="n.m.plunge.s6v">2 years</dd></div></dl>
+        <div class="trend"><span class="eyebrow" data-i18n="n.m.pairlbl">In a protocol</span><p data-i18n="n.m.plunge.pair">Pairs well with infrared sauna, for a hot-and-cold sequence.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.edgelbl">Good to know</h4><ul><li data-i18n="n.m.plunge.e1">Makes its own ice, with commercial-grade compressors for back-to-back sessions.</li><li data-i18n="n.m.plunge.e2">Connects to a mains cold-water supply and permanent drainage; optional auto-chlorination for heavy use.</li><li data-i18n="n.m.plunge.e3">Handmade in the UK, with 24/7 support.</li></ul></div>
+        <div class="m-foot"><span class="pill" data-i18n-html="n.m.plunge.f1">Already running at Soho House, Rebase</span></div>
       </div>
     </article>
     <article class="mcard" id="m-compression">
-      <div class="mc-photo"><img src="/images/site/m-compression.jpg" alt="Ballancer Gold · Ballancer Pro" data-i18n-alt="m.compression.alt" loading="lazy" decoding="async"></div>
+      <div class="mc-photo"><img src="/images/site/m-compression.jpg" alt="Ballancer compression system with overlapping air chambers" data-i18n-alt="n.m.compression.alt" loading="lazy" decoding="async"></div>
       <div class="mc-body">
-        <div class="mc-head"><span class="mc-num">07</span><h3 data-i18n="m.compression.n">Compression therapy</h3><p class="mc-brand">Ballancer Gold · Ballancer Pro</p><p class="mc-tag" data-i18n="m.compression.tag">Lymphatic drainage, by machine.</p></div>
-        <div class="trend"><span class="eyebrow" data-i18n="m.trendlbl">Why it’s trending</span><p data-i18n="m.compression.trend">Compression has moved from the athlete’s locker room to the spa menu: a short, comfortable, results-you-can-see treatment that guests book again and again.</p></div>
-        <div class="mc-sec"><h4 data-i18n="m.doeslbl">What it does</h4><p data-i18n="m.compression.does">Overlapping air chambers apply sequential pressure, following the principles of manual lymphatic drainage. It boosts circulation, reduces swelling and heaviness, and speeds recovery. In our protocols it is the first step, preparing the body for everything after it.</p></div>
-        <dl class="spec"><div><dt data-i18n="m.compression.s1k">Chambers</dt><dd data-i18n="m.compression.s1v">24 overlapping</dd></div><div><dt data-i18n="m.compression.s2k">Pressure</dt><dd data-i18n="m.compression.s2v">20–80 mmHg</dd></div><div><dt data-i18n="m.compression.s3k">Programmes</dt><dd data-i18n="m.compression.s3v">Pretreat · Ballancer · Intense</dd></div><div><dt data-i18n="m.compression.s4k">Console</dt><dd data-i18n="m.compression.s4v">38 × 31 × 17 cm</dd></div><div><dt data-i18n="m.compression.s5k">Weight</dt><dd data-i18n="m.compression.s5v">6 kg</dd></div><div><dt data-i18n="m.compression.s6k">Clearance</dt><dd data-i18n="m.compression.s6v">FDA-cleared</dd></div></dl>
-        <div class="mc-sec"><h4 data-i18n="m.edgelbl">What sets ours apart</h4><ul><li data-i18n="m.compression.e1">Medical pneumatic compression with over 35 years of clinical use, often called “the Rolls-Royce of lymphatic massage”.</li><li data-i18n="m.compression.e2">Fits on any treatment bed, so it adds a premium tier without new space.</li></ul></div>
+        <div class="mc-head"><span class="mc-num">07</span><h3 data-i18n="n.m.compression.n">Compression</h3><p class="mc-brand">Ballancer Gold · Ballancer Pro</p><p class="mc-tag" data-i18n="n.m.compression.tag">Gentle sequential pressure.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.doeslbl">What it does</h4><p data-i18n="n.m.compression.does">Overlapping air chambers apply gentle, sequential pressure, following the rhythm of a manual lymphatic massage. A comfortable, easy first step in a protocol, and a good way to ease into a session.</p></div>
+        <dl class="spec"><div><dt data-i18n="n.m.compression.s1k">Chambers</dt><dd data-i18n="n.m.compression.s1v">24 overlapping</dd></div><div><dt data-i18n="n.m.compression.s2k">Pressure</dt><dd data-i18n="n.m.compression.s2v">20–80 mmHg</dd></div><div><dt data-i18n="n.m.compression.s3k">Programmes</dt><dd data-i18n="n.m.compression.s3v">Pretreat · Ballancer · Intense</dd></div><div><dt data-i18n="n.m.compression.s4k">Console</dt><dd data-i18n="n.m.compression.s4v">38 × 31 × 17 cm</dd></div><div><dt data-i18n="n.m.compression.s5k">Weight</dt><dd data-i18n="n.m.compression.s5v">6 kg</dd></div><div><dt data-i18n="n.m.compression.s6k">Clearance</dt><dd data-i18n="n.m.compression.s6v">FDA-cleared</dd></div></dl>
+        <div class="trend"><span class="eyebrow" data-i18n="n.m.pairlbl">In a protocol</span><p data-i18n="n.m.compression.pair">Usually the first step: it prepares the body for everything that follows.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.edgelbl">Good to know</h4><ul><li data-i18n="n.m.compression.e1">More than 35 years of professional use.</li><li data-i18n="n.m.compression.e2">Fits on any treatment bed or lounger, so it adds a step without needing new space.</li></ul></div>
         
       </div>
     </article>
     <article class="mcard" id="m-ihht">
-      <div class="mc-photo"><img src="/images/site/m-ihht2.jpg" alt="Cell-Ready" data-i18n-alt="m.ihht.alt" loading="lazy" decoding="async"></div>
+      <div class="mc-photo"><img src="/images/site/m-ihht2.jpg" alt="Cell-Ready compact IHHT unit on wheels" data-i18n-alt="n.m.ihht.alt" loading="lazy" decoding="async"></div>
       <div class="mc-body">
-        <div class="mc-head"><span class="mc-num">08</span><h3 data-i18n="m.ihht.n">IHHT</h3><p class="mc-brand">Cell-Ready</p><p class="mc-tag" data-i18n="m.ihht.tag">A workout for the cells.</p></div>
-        <div class="trend"><span class="eyebrow" data-i18n="m.trendlbl">Why it’s trending</span><p data-i18n="m.ihht.trend">Altitude-style cellular training without a chamber. IHHT is fast becoming a standard in European medical wellness clinics, and it fits into a room you already have.</p></div>
-        <div class="mc-sec"><h4 data-i18n="m.doeslbl">What it does</h4><p data-i18n="m.ihht.does">Through a mask, the guest breathes alternating low- and high-oxygen air in cycles of three to five minutes. The swing trains the mitochondria to use oxygen more efficiently, in 25 to 40 minutes while reclining.</p></div>
-        <dl class="spec"><div><dt data-i18n="m.ihht.s1k">Hypoxic phase</dt><dd data-i18n="m.ihht.s1v">9–17% O₂</dd></div><div><dt data-i18n="m.ihht.s2k">Hyperoxic phase</dt><dd data-i18n="m.ihht.s2v">32–34% O₂</dd></div><div><dt data-i18n="m.ihht.s3k">Session</dt><dd data-i18n="m.ihht.s3v">25–40 min</dd></div><div><dt data-i18n="m.ihht.s4k">Size</dt><dd data-i18n="m.ihht.s4v">465 × 406 × 640 mm</dd></div><div><dt data-i18n="m.ihht.s5k">Weight</dt><dd data-i18n="m.ihht.s5v">46.6 kg</dd></div><div><dt data-i18n="m.ihht.s6k">Service life</dt><dd data-i18n="m.ihht.s6v">10–15 years</dd></div></dl>
-        <div class="mc-sec"><h4 data-i18n="m.edgelbl">What sets ours apart</h4><ul><li data-i18n="m.ihht.e1">Medically approved German-made mask and finger clip; 99.8% filtered air.</li><li data-i18n="m.ihht.e2">On wheels and on WiFi: no plumbing, no dedicated room, two double sockets.</li><li data-i18n="m.ihht.e3">Delivered on the PBM bed, it turns one room into the strongest pairing on our menu.</li></ul></div>
-        <div class="m-foot"><span class="pill" data-i18n-html="m.ihht.f1">Modelled ROI per site, on request</span></div>
+        <div class="mc-head"><span class="mc-num">08</span><h3 data-i18n="n.m.ihht.n">Intermittent hypoxia-hyperoxia (IHHT)</h3><p class="mc-brand">Cell-Ready</p><p class="mc-tag" data-i18n="n.m.ihht.tag">Altitude-style training, in a small room.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.doeslbl">What it does</h4><p data-i18n="n.m.ihht.does">Inspired by altitude training: through a mask, breathing alternates between lower-oxygen and oxygen-enriched air in guided intervals, seated or reclined. No oxygen cylinders are needed, and the compact, wheeled unit moves between rooms, which suits spaces where a hyperbaric chamber will not fit.</p></div>
+        <dl class="spec"><div><dt data-i18n="n.m.ihht.s1k">Position</dt><dd data-i18n="n.m.ihht.s1v">Seated or reclined</dd></div><div><dt data-i18n="n.m.ihht.s2k">Supplied</dt><dd data-i18n="n.m.ihht.s2v">Controller, oximeter, masks</dd></div><div><dt data-i18n="n.m.ihht.s3k">Mobility</dt><dd data-i18n="n.m.ihht.s3v">Compact, on wheels</dd></div><div><dt data-i18n="n.m.ihht.s4k">Oxygen</dt><dd data-i18n="n.m.ihht.s4v">No cylinders needed</dd></div><div><dt data-i18n="n.m.ihht.s5k">Filtration</dt><dd data-i18n="n.m.ihht.s5v">Micro-filter in the breathing circuit</dd></div><div><dt data-i18n="n.m.ihht.s6k">Settings</dt><dd data-i18n="n.m.ihht.s6v">Matched to each person</dd></div></dl>
+        <div class="trend"><span class="eyebrow" data-i18n="n.m.pairlbl">In a protocol</span><p data-i18n="n.m.ihht.pair">Pairs well with red light in the same room.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.edgelbl">Good to know</h4><ul><li data-i18n="n.m.ihht.e1">Includes bacterial and viral filters, tubing and operating manual.</li><li data-i18n="n.m.ihht.e2">Suited to wellness centres, sports facilities, premium hospitality and compact private spaces.</li></ul></div>
+        <div class="m-foot"><span class="pill" data-i18n-html="n.m.ihht.f1">Tailor-made proposal per site, on request</span></div>
       </div>
     </article>
     <article class="mcard" id="m-sauna">
-      <div class="mc-photo"><img src="/images/site/m-sauna2.jpg" alt="Clearlight Sanctuary" data-i18n-alt="m.sauna.alt" loading="lazy" decoding="async"></div>
+      <div class="mc-photo"><img src="/images/site/m-sauna2.jpg" alt="Clearlight infrared sauna in a contemporary wood cabin" data-i18n-alt="n.m.sauna.alt" loading="lazy" decoding="async"></div>
       <div class="mc-body">
-        <div class="mc-head"><span class="mc-num">09</span><h3 data-i18n="m.sauna.n">Infrared sauna</h3><p class="mc-brand">Clearlight Sanctuary</p><p class="mc-tag" data-i18n="m.sauna.tag">Full-spectrum heat, zero EMF.</p></div>
-        <div class="trend"><span class="eyebrow" data-i18n="m.trendlbl">Why it’s trending</span><p data-i18n="m.sauna.trend">Thermal circuits are moving from the basement to the centre of the hotel. Heat, cold and rest are now sold as a guided journey, and attract serious investment in city venues.</p><span class="src" data-i18n="m.sauna.src">Source: Global Wellness Institute, Hydrothermal Initiative trends 2026</span></div>
-        <div class="mc-sec"><h4 data-i18n="m.doeslbl">What it does</h4><p data-i18n="m.sauna.does">Near, mid and far infrared warm the body directly at a comfortable air temperature. Guests come for pain relief and faster muscle recovery, better sleep, sharper focus and a lift in mood.</p></div>
-        <dl class="spec"><div><dt data-i18n="m.sauna.s1k">Spectrum</dt><dd data-i18n="m.sauna.s1v">Full (near, mid, far)</dd></div><div><dt data-i18n="m.sauna.s2k">EMF / ELF</dt><dd data-i18n="m.sauna.s2v">Cancelled</dd></div><div><dt data-i18n="m.sauna.s3k">Models</dt><dd data-i18n="m.sauna.s3v">2, 3, 4 and 4–5 person</dd></div></dl>
-        <div class="mc-sec"><h4 data-i18n="m.edgelbl">What sets ours apart</h4><ul><li data-i18n="m.sauna.e1">Clearlight is the only infrared sauna on the market that cancels out both EMF and ELF.</li><li data-i18n="m.sauna.e2">Contemporary cabinetry, including a 4-person yoga model for group classes.</li></ul></div>
+        <div class="mc-head"><span class="mc-num">09</span><h3 data-i18n="n.m.sauna.n">Infrared sauna</h3><p class="mc-brand">Clearlight Sanctuary</p><p class="mc-tag" data-i18n="n.m.sauna.tag">Full-spectrum heat.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.doeslbl">What it does</h4><p data-i18n="n.m.sauna.does">Near, mid and far infrared warm the body directly at a comfortable air temperature: a restful heat step in a protocol, in a contemporary wood cabin that suits a home as easily as a hotel.</p></div>
+        <dl class="spec"><div><dt data-i18n="n.m.sauna.s1k">Spectrum</dt><dd data-i18n="n.m.sauna.s1v">Full (near, mid, far)</dd></div><div><dt data-i18n="n.m.sauna.s2k">EMF / ELF</dt><dd data-i18n="n.m.sauna.s2v">Low-EMF design</dd></div><div><dt data-i18n="n.m.sauna.s3k">Models</dt><dd data-i18n="n.m.sauna.s3v">2, 3, 4 and 4–5 person</dd></div></dl>
+        <div class="trend"><span class="eyebrow" data-i18n="n.m.pairlbl">In a protocol</span><p data-i18n="n.m.sauna.pair">Warms up the session, then pairs with a cold plunge or dry float.</p></div>
+        <div class="mc-sec"><h4 data-i18n="n.m.edgelbl">Good to know</h4><ul><li data-i18n="n.m.sauna.e1">Contemporary cabinetry, including a 4-person yoga model for group classes.</li><li data-i18n="n.m.sauna.e2">Sized for anything from a private suite to a hotel spa.</li></ul></div>
         
       </div>
     </article>
   </div></div>
 
   <section style="padding-top:12px">
-    <div class="wrap"><p class="lead" data-i18n="m.plus">Plus NAD+ and vitamin therapy (including needle-free jetting), K-Sculpt EMS, local −30°C cryotherapy and more, scoped into your protocol. Every machine here is medical grade and clinically validated.</p></div>
+    <div class="wrap"><p class="lead" data-i18n="n.m.plus">Plus EMS, local −30°C cryotherapy and more, scoped into your protocol. Every technology is professional-grade, and we tell you exactly what each one is for.</p></div>
   </section>
 
   <section class="band">
     <div class="wrap">
       <div class="two">
-        <div class="stack"><p class="eyebrow" data-i18n="m.360.eye">Our 360° approach</p><h2 data-i18n="m.360.h">Regulate. Detoxify. Regenerate.</h2></div>
-        <p class="muted" data-i18n="m.360.p">True health is not treating symptoms one by one. It is restoring the body’s own ability to regulate, adapt, repair and thrive. At the centre of everything we build is nervous system regulation: the system behind brain performance, emotional resilience, hormones, immunity, cardiovascular health, digestion, recovery and cellular repair.</p>
+        <div class="stack"><p class="eyebrow" data-i18n="n.m.ap.eye">How we build a protocol</p><h2 data-i18n="n.m.ap.h">Prepare. Recover. Unwind.</h2></div>
+        <p class="muted" data-i18n="n.m.ap.p">A good protocol is not a list of treatments. It is a sequence in which each step prepares the next, combining physical recovery and mental relaxation, and designed so that it is easy to keep up. Our general sequence:</p>
       </div>
       <div class="flow">
-        <div><span class="eyebrow" data-i18n="m.360.n1">01</span><b data-i18n="m.360.t1">Regulate</b><p data-i18n="m.360.d1">Shift the body out of chronic stress into a balanced state where healing and recovery can actually happen. The foundation that makes every therapy after this work harder.</p></div>
-        <div><span class="eyebrow" data-i18n="m.360.n2">02</span><b data-i18n="m.360.t2">Detoxify</b><p data-i18n="m.360.d2">Support the body’s natural detoxification pathways, optimise circulation and oxygen delivery, and improve lymphatic and mitochondrial performance. Balance restored across multiple systems.</p></div>
-        <div><span class="eyebrow" data-i18n="m.360.n3">03</span><b data-i18n="m.360.t3">Regenerate</b><p data-i18n="m.360.d3">Raise cellular energy production, improve tissue oxygenation, reduce inflammation and support the body’s own repair. Building resilience, vitality and healthy ageing over time.</p></div>
+        <div><span class="eyebrow" data-i18n="m.360.n1">01</span><b data-i18n="n.m.ap1t">Prepare</b><p data-i18n="n.m.ap1d">Ease into the session with gentle heat or compression.</p></div>
+        <div><span class="eyebrow" data-i18n="m.360.n2">02</span><b data-i18n="n.m.ap2t">Recover</b><p data-i18n="n.m.ap2d">The main step: red light, cold or oxygen, chosen for your goal and your routine.</p></div>
+        <div><span class="eyebrow" data-i18n="m.360.n3">03</span><b data-i18n="n.m.ap3t">Unwind</b><p data-i18n="n.m.ap3d">Finish with dry float or Kokoon, to switch off completely.</p></div>
       </div>
-      <p class="muted" style="margin-top:28px;max-width:70ch" data-i18n="m.360.seq">Not isolated treatments. An integrated system of clinically proven technologies, sequenced so each modality prepares the body for the next. The outcome is greater than the sum of its parts. Our general bio-stacking sequence:</p>
-      <div class="seq"><span data-i18n="m.360.q1">Compression</span><i>→</i><span data-i18n="m.360.q2">IHHT or HBOT</span><i>→</i><span data-i18n="m.360.q3">Red light (PBM)</span></div>
+      <div class="seq"><span data-i18n="n.m.q1">Heat or compression</span><i>→</i><span data-i18n="n.m.q2">Red light, cold or oxygen</span><i>→</i><span data-i18n="n.m.q3">Float or Kokoon</span></div>
     </div>
   </section>
 
   <section class="cta">
     <div class="wrap">
-      <h2 data-i18n="m.cta.h">Which machines fit your footprint?</h2>
-      <p data-i18n="m.cta.p">Spec sheets, install requirements and modelled ROI for each technology are shared in the proposal, built for your space.</p>
+      <h2 data-i18n="n.m.cta.h">Which combination fits your space?</h2>
+      <p data-i18n="n.m.cta.p">Specification sheets, installation requirements and a tailor-made proposal are shared once we know your space.</p>
       <a class="btn btn-gold" href="mailto:team@elatevewellness.com" data-contact data-i18n="cta.book">Book 30 Minutes</a>
     </div>
   </section>
     </div></section>
+<!--/PAGE:machinery-->
 
-    <!-- ==================== WHY US PAGE ==================== -->
+<!--PAGE:whyus-->
     <section class="page page--whyus" id="page-whyus"><div class="px">
   <section style="padding-top:clamp(40px,6vw,80px)">
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow" data-i18n="w.hero.eye">Why us · Who we are · Barcelona × United Kingdom</p>
-        <h1 data-i18n="w.hero.h">Two specialists. One longevity offer.</h1>
-        <p class="lead" data-i18n="w.hero.lead">Hospitality people who understand the science, and scientists who understand hospitality. Together we are the exclusive longevity technology partnership for Spain and Europe, based in Barcelona. A property never has to assemble a wellness offer from parts that were never designed to work together.</p>
+        <h1 data-i18n="n.w.h">Two specialists. One tailor-made offer.</h1>
+        <p class="lead" data-i18n="n.w.lead">Hospitality people who understand the technology, and technology specialists who understand hospitality. Together we are the exclusive Kloodos partnership for Spain, based in Barcelona. We design the space, combine the technologies, customise the finishes and create the protocols, so that a hotel or a home never has to assemble a wellness offer from parts that were never designed to work together.</p>
       </div>
       <div class="duo">
         <div>
-          <span class="eyebrow" data-i18n="w.duo1.eye">ELATEVE · the longevity curator</span>
-          <p data-i18n="w.duo1.p">The experience, the protocols and the guest-facing brand. Women in their 30s, 40s, 50s and 60s, from hospitality, wellness and luxury real estate across Barcelona, Paris and London. We bring the concept, the business case and one partner who leads your project from floor plan to launch.</p>
+          <span class="eyebrow" data-i18n="n.w.duo1.eye">ELATEVE · space, design &amp; protocols</span>
+          <p data-i18n="n.w.duo1.p">The experience, the space design and the protocols. Women in their 30s, 40s, 50s and 60s, from hospitality, wellness and luxury real estate across Barcelona, Paris and London. We bring the concept, the finishes and one partner who leads your project from floor plan to daily use, including training and complete assistance.</p>
         </div>
         <div>
           <span class="eyebrow" data-i18n="w.duo2.eye">KLOODOS · the technology curator</span>
-          <p data-i18n="w.duo2.p">A female-led family business bringing pro sport recovery technology to spas since 2014, and a manufacturer of the world’s leading wellness technologies. Best-in-class medical-grade equipment, sole distribution rights, doctor-developed protocols and in-house training, for elite sport, luxury hospitality and private medical health.</p>
+          <p data-i18n="n.w.duo2.p">A female-led family business bringing pro sport recovery technology to spas since 2014, and a manufacturer of many of the world’s leading wellness technologies. Professional-grade equipment, in-house training and customisation, for elite sport, luxury hospitality and private residences. ELATEVE is its exclusive partner for Spain.</p>
         </div>
       </div>
-      <div class="chips" style="margin-top:22px"><span class="chip gold" data-i18n="w.ch1">Exclusive · Spain &amp; Europe</span><span class="chip" data-i18n="w.ch2">Based in Barcelona</span><span class="chip" data-i18n="w.ch3">Medical grade only</span><span class="chip" data-i18n="w.ch4">One point of contact</span></div>
+      <div class="chips" style="margin-top:22px"><span class="chip gold" data-i18n="w.ch1">Exclusive · Spain &amp; Europe</span><span class="chip" data-i18n="w.ch2">Based in Barcelona</span><span class="chip" data-i18n="n.w.ch3">Professional grade only</span><span class="chip" data-i18n="w.ch4">One point of contact</span></div>
 
       <div class="team-h" id="team"><b data-i18n="w.g1">ELATEVE · Barcelona</b><span class="small muted" data-i18n="w.t1">Your team on the ground</span></div>
       <div class="team">
-        <div class="person"><img src="/images/site/team-karen.jpg" alt="Karen Reith" loading="lazy" decoding="async"><div><span class="role" data-i18n="w.karen.role">Co-founder &amp; CEO</span><h3>Karen Reith</h3><q data-i18n="w.karen.q">A longevity floor has to earn its place in the building. We make sure it does.</q><p data-i18n="w.karen.p">A natural leader with a sharp commercial instinct, Karen turns ambitious concepts into sound businesses. Strategy, partnerships and financial rigour shape every project she steers.</p><span class="mail">team@elatevewellness.com</span></div></div>
+        <div class="person"><img src="/images/site/team-karen.jpg" alt="Karen Reith" loading="lazy" decoding="async"><div><span class="role" data-i18n="w.karen.role">Co-founder &amp; CEO</span><h3>Karen Reith</h3><q data-i18n="w.karen.q">A wellness space has to earn its place in the building. We make sure it does.</q><p data-i18n="w.karen.p">A natural leader with a sharp commercial instinct, Karen turns ambitious concepts into sound businesses. Strategy, partnerships and financial rigour shape every project she steers.</p><span class="mail">team@elatevewellness.com</span></div></div>
         <div class="person"><img src="/images/site/team-melissa.jpg" alt="Melissa Reith" loading="lazy" decoding="async"><div><span class="role" data-i18n="w.melissa.role">Co-founder &amp; COO</span><h3>Melissa Reith</h3><q data-i18n="w.melissa.q">A spa room is real estate. The properties that plan for tomorrow’s wellness guest will earn the most from it.</q><p data-i18n="w.melissa.p">Meli reads a spa as an asset. She pairs a clear view of revenue per square metre with a strong sense of where wellness is heading, helping owners invest in what guests will want next.</p><span class="mail">melissa@elatevewellness.com</span></div></div>
         <div class="person"><img src="/images/site/team-lourdes.jpg" alt="Lourdes Mateos" loading="lazy" decoding="async"><div><span class="role" data-i18n="w.lourdes.role">Strategy</span><h3>Lourdes Mateos</h3><q data-i18n="w.lourdes.q">Trust is earned after opening day. We build partnerships that last as long as the installation.</q><p data-i18n="w.lourdes.p">Strategic clarity is Lourdes’s strength. She anticipates where a market is going and positions each property’s offer for lasting advantage, drawing on a strong network across Spanish business and hospitality.</p><span class="mail">team@elatevewellness.com</span></div></div>
         <div class="person"><img src="/images/site/team-anne-claire.jpg" alt="Anne Claire Poszler" loading="lazy" decoding="async"><div><span class="role" data-i18n="w.anne.role">Head of Business Development</span><h3>Anne Claire Poszler</h3><q data-i18n="w.anne.q">A great concept only counts once it opens on time and fills from the first week.</q><p data-i18n="w.anne.p">From the first site visit to opening week, Anne Claire keeps projects on track. Her background in property management and wellness helps her align owners, operators and suppliers behind one plan and one timeline.</p><span class="mail">anne@elatevewellness.com</span></div></div>
@@ -675,7 +826,7 @@
 
       <div class="team-h"><b data-i18n="w.g2">KLOODOS · United Kingdom</b><span class="small muted" data-i18n="w.t2">Technology, protocols &amp; training</span></div>
       <div class="team">
-        <div class="person"><img src="/images/site/julie.jpg" alt="Julie Cichocki" loading="lazy" decoding="async" style="object-position:70% 30%"><div><span class="role" data-i18n="w.julie.role">Founder &amp; Director</span><h3>Julie Cichocki</h3><p data-i18n="w.julie.p">With more than 30 years in premium spas and award-winning protocol design, Julie translates the technology of elite sport into treatments guests love. Ahead of the curve, she began advising spas and gyms in 2014 after working closely with the sports science teams at Manchester City and Manchester United, combining clinical credibility with a rare sense of what the market needs next.</p><span class="mail">team@elatevewellness.com</span></div></div>
+        <div class="person"><img src="/images/site/julie.jpg" alt="Julie Cichocki" loading="lazy" decoding="async" style="object-position:70% 30%"><div><span class="role" data-i18n="w.julie.role">Founder &amp; Director</span><h3>Julie Cichocki</h3><p data-i18n="w.julie.p">With more than 30 years in premium spas and award-winning protocol design, Julie translates the technology of elite sport into treatments guests love. Ahead of the curve, she began advising spas and gyms in 2014 after working closely with the sports science teams at Manchester City and Manchester United, combining professional credibility with a rare sense of what the market needs next.</p><span class="mail">team@elatevewellness.com</span></div></div>
         <div class="person"><img src="/images/site/team-harriet.jpg" alt="Harriet Taylor" loading="lazy" decoding="async"><div><span class="role" data-i18n="w.harriet.role">Director</span><h3>Harriet Taylor</h3><p data-i18n="w.harriet.p">Harriet’s focus is performance after opening: precise installations, hands-on staff training and continuous optimisation, so each technology delivers results for guests and revenue for the property.</p><span class="mail">team@elatevewellness.com</span></div></div>
       </div>
     </div>
@@ -685,12 +836,12 @@
     <div class="wrap"><div class="sec-head"><p class="eyebrow" data-i18n="w.exp.eye">Experience</p><h2 data-i18n="w.exp.h">What stands behind every project.</h2></div></div>
     <div class="wrap">
       <div class="reasons">
-        <div><p class="eyebrow" data-i18n="w.r1n">01</p><h3 data-i18n="w.r1t">70+ years of protocol design</h3><p data-i18n="w.r1d">A team with more than 70 years’ combined experience developing award-winning treatment protocols for premium spas worldwide.</p></div>
-        <div><p class="eyebrow" data-i18n="w.r2n">02</p><h3 data-i18n="w.r2t">An address book you can’t buy</h3><p data-i18n="w.r2d">An unrivalled network of experts from elite professional sport and private medical health, available to call on for your project.</p></div>
-        <div><p class="eyebrow" data-i18n="w.r3n">03</p><h3 data-i18n="w.r3t">Turnkey, not guesswork</h3><p data-i18n="w.r3d">Schematic drawings, guidance on the logical flow and positioning of each technology, and turnkey solutions for complete, real wellness.</p></div>
-        <div><p class="eyebrow" data-i18n="w.r4n">04</p><h3 data-i18n="w.r4t">Protocols, not just products</h3><p data-i18n="w.r4d">Integrated protocols that sequence every technology together, so guests spend longer and return time after time.</p></div>
-        <div><p class="eyebrow" data-i18n="w.r5n">05</p><h3 data-i18n="w.r5t">Training that goes deep</h3><p data-i18n="w.r5d">Thorough training across every technology, the what, the how, the when and the why, plus ongoing education and support for the protocols.</p></div>
-        <div><p class="eyebrow" data-i18n="w.r6n">06</p><h3 data-i18n="w.r6t">Proven on the devices guests already wear</h3><p data-i18n="w.r6d">Protocols shown to produce instant and accruing results on everyday diagnostics: Whoop, Oura and the rest.</p></div>
+        <div><p class="eyebrow" data-i18n="w.rn01">01</p><h3 data-i18n="n.w.r1t">Tailor-made design</h3><p data-i18n="n.w.r1d">Space plan, combination of technologies and finishes designed for each project. Nothing off the shelf.</p></div>
+        <div><p class="eyebrow" data-i18n="w.rn02">02</p><h3 data-i18n="n.w.r2t">Exclusive finishes</h3><p data-i18n="n.w.r2d">Selected machines can be customised with your colours, branding and premium finishes.</p></div>
+        <div><p class="eyebrow" data-i18n="w.rn03">03</p><h3 data-i18n="n.w.r3t">Architectural integration</h3><p data-i18n="n.w.r3d">We work with your architect, builder or designer so that the room belongs to the building.</p></div>
+        <div><p class="eyebrow" data-i18n="w.rn04">04</p><h3 data-i18n="w.r4t">Protocols, not just products</h3><p data-i18n="w.r4d">Integrated protocols that sequence every technology together, so guests spend longer and return time after time.</p></div>
+        <div><p class="eyebrow" data-i18n="w.rn05">05</p><h3 data-i18n="w.r1t">70+ years of protocol design</h3><p data-i18n="w.r1d">A team with more than 70 years’ combined experience developing award-winning treatment protocols for premium spas worldwide.</p></div>
+        <div><p class="eyebrow" data-i18n="w.rn06">06</p><h3 data-i18n="n.w.r6t">Training and complete assistance</h3><p data-i18n="n.w.r6d">Hands-on protocol training for your team or household, then maintenance and technical support from the first sketch to daily use. Digital protocol software coming soon.</p></div>
       </div>
       <p class="values" data-i18n-html="w.values">Relevant<i> · </i> Cohesive<i> · </i> Logical<i> · </i> Reliable<i> · </i> Engaging<i> · </i> Integrated<i> · </i> Complete</p>
     </div>
@@ -698,10 +849,10 @@
 
   <section class="band">
     <div class="wrap">
-      <div class="sec-head"><p class="eyebrow" data-i18n="w.safe.eye">Medical grade only</p><h2 data-i18n="w.safe.h">You are not experimenting on your guests.</h2><p class="muted" data-i18n="w.safe.p">Every piece of technology we install is medical grade, clinically validated and engineered to European standards: the same equipment trusted by elite sport and private medical facilities, never a consumer import.</p></div>
+      <div class="sec-head"><p class="eyebrow" data-i18n="n.w.safe.eye">Certified equipment</p><h2 data-i18n="n.w.safe.h">Equipment you can trust in your home or hotel.</h2><p class="muted" data-i18n="n.w.safe.p">Every technology we install is professional-grade, certified and engineered to European standards: the same equipment used in elite sport and premium hospitality.</p></div>
       <div class="flow two-col">
-        <div><b data-i18n="w.f1t">Medical-grade, certified</b><p data-i18n="w.f1d">Specified and reviewed with doctors, physiologists and sports scientists. Never consumer devices.</p></div>
-        <div style="border-left:1px solid rgba(255,255,255,.12)"><b data-i18n="w.f2t">Liability you don’t inherit</b><p data-i18n="w.f2d">Protected from the reputational and safety risk of unvetted, non-clinical equipment.</p></div>
+        <div><b data-i18n="n.w.f1t">Certified to recognised standards</b><p data-i18n="n.w.f1d">For example EN 14931 and the EU Medical Device Regulation for hyperbaric chambers, and FDA clearance for the Cell-Stack red light bed.</p></div>
+        <div style="border-left:1px solid rgba(255,255,255,.12)"><b data-i18n="n.w.f2t">Guided use</b><p data-i18n="n.w.f2d">Every protocol includes guidance and safety checks, and training for the people who will use it.</p></div>
         <div style="border-top:0;border-left:1px solid rgba(255,255,255,.12)"><b data-i18n="w.f3t">Secure by design</b><p data-i18n="w.f3d">Electric, fully automated, monitored in real time. No hazardous gas handling on site.</p></div>
         <div style="border-top:0;border-left:0"><b data-i18n="w.f4t">One partner, end to end</b><p data-i18n="w.f4d">Concept, technology, protocols, training and support, with one point of contact throughout.</p></div>
       </div>
@@ -710,9 +861,9 @@
 
   <section>
     <div class="wrap two">
-      <div class="stack"><p class="eyebrow" data-i18n-html="w.sw.eye">The software <span class="soon">In development</span></p><h2 data-i18n="w.sw.h">It works even when we’re not in the room.</h2></div>
+      <div class="stack"><p class="eyebrow" data-i18n-html="n.w.sw.eye">The software <span class="soon">Coming soon</span></p><h2 data-i18n="w.sw.h">It works even when we’re not in the room.</h2></div>
       <div class="stack">
-        <p class="muted" data-i18n="w.sw.p">Every partner location will run on our digital protocol system. Most wellness concepts fall apart six months after launch. Ours won’t, because the system runs it.</p>
+        <p class="muted" data-i18n="n.w.sw.p">We are building a digital protocol system for every partner space: guided sessions, consistent delivery and a clear view of how the space is used.</p>
         <dl class="facts">
           <div class="fact"><dt data-i18n="w.sw.k1">Guided sessions</dt><dd data-i18n="w.sw.v1">On-screen protocols mean consistent delivery, with or without a specialist on site.</dd></div>
           <div class="fact"><dt data-i18n="w.sw.k2">Outcome tracking</dt><dd data-i18n="w.sw.v2">Guest results are logged and trackable session to session, not anecdotal.</dd></div>
@@ -724,18 +875,17 @@
 
   <section>
     <div class="wrap">
-      <div class="sec-head"><p class="eyebrow" data-i18n="w.one.eye">The only partner that owns the whole thing</p><h2 data-i18n="w.one.h">One partner, end to end.</h2><p class="muted" data-i18n="w.one.p">Most wellness suppliers sell you a machine and walk away. Consultants advise but never install. Trend-led concepts fade the moment the trend does. We design the concept, supply every technology, build the protocols that make them work together, train your team, and stay for the life of the installation.</p></div>
-      <div class="tbl small">
-        <table class="compare small">
-          <thead><tr><th scope="col"></th><th scope="col" data-i18n="w.cmp.h1">The usual way</th><th scope="col">ELATEVE powered by Kloodos</th></tr></thead>
-          <tbody>
-            <tr><td data-i18n="w.cmp.a">Equipment</td><td data-i18n="w.cmp.a1">Multiple vendors, no shared standard</td><td data-i18n="w.cmp.a2">One curated, medical-grade stack</td></tr>
-            <tr><td data-i18n="w.cmp.b">Protocols &amp; training</td><td data-i18n="w.cmp.b1">Left for your team to figure out</td><td data-i18n="w.cmp.b2">Doctor-developed, trained in house</td></tr>
-            <tr><td data-i18n="w.cmp.c">Ongoing support</td><td data-i18n="w.cmp.c1">Ends at installation</td><td data-i18n="w.cmp.c2">Ongoing supervision and performance tracking</td></tr>
-            <tr><td data-i18n="w.cmp.d">Accountability</td><td data-i18n="w.cmp.d1">No single point of contact</td><td data-i18n="w.cmp.d2">One partner, start to finish</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <div class="sec-head"><p class="eyebrow" data-i18n="n.w.one.eye">What every project includes</p><h2 data-i18n="n.w.one.h">One partner, end to end.</h2><p class="muted" data-i18n="n.w.one.p">We design the concept, supply and customise the technologies, build the protocols that make them work together, train your team and stay with you after installation. Every proposal is tailor-made, and prices are always discussed with you.</p></div>
+      <ul class="checklist">
+        <li><span data-i18n="n.w.inc1">Space planning and design</span></li>
+        <li><span data-i18n="n.w.inc2">Technologies combined around your goals</span></li>
+        <li><span data-i18n="n.w.inc3">Custom finishes on selected machines</span></li>
+        <li><span data-i18n="n.w.inc4">Installation and architectural integration</span></li>
+        <li><span data-i18n="n.w.inc5">Protocols created for you</span></li>
+        <li><span data-i18n="n.w.inc6">Protocol training for you and your team</span></li>
+        <li><span data-i18n="n.w.inc7">Maintenance and complete assistance</span></li>
+        <li><span data-i18n="n.w.inc8">Digital protocol software, coming soon</span></li>
+      </ul>
     </div>
   </section>
 
@@ -748,13 +898,13 @@
 
   <section class="cta">
     <div class="wrap">
-      <h2 data-i18n="w.cta.h">Let’s talk longevity.</h2>
+      <h2 data-i18n="n.w.cta.h">Let’s design your space.</h2>
       <p data-i18n="w.cta.p">Reach a human directly and we will set up your 30 minutes: a discovery call, an onsite walkthrough, then a proposal shaped to your property.</p>
       <a class="btn btn-gold" href="mailto:team@elatevewellness.com" data-contact data-i18n="cta.book">Book 30 Minutes</a>
     </div>
   </section>
     </div></section>
-
+<!--/PAGE:whyus-->
   </main>
 
   <!-- FOOTER -->
@@ -763,9 +913,9 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <img src="/images/web/logo-lockup.png" alt="ELATEVE powered by Kloodos" class="footer-logo-img" width="640" height="157" loading="lazy">
-          <p class="footer-tagline" data-i18n="foot.tagline">Longevity, delivered end to end.</p>
+          <p class="footer-tagline" data-i18n="foot.tagline">Wellness spaces and protocols, designed end to end.</p>
           <h4 data-i18n="news.title">Join the Elevation</h4>
-          <p data-i18n="news.p">Longevity thinking, curated finds and notes from the partnership. Delivered occasionally, never noisy.</p>
+          <p data-i18n="news.p">Wellness thinking, curated finds and news from the partnership. Delivered occasionally, never noisy.</p>
           <form class="news" id="newsletterForm">
             <input type="email" placeholder="Your email" required aria-label="Email" data-i18n-placeholder="news.ph">
             <button type="submit" data-i18n="news.btn">Subscribe</button>
@@ -773,6 +923,7 @@
         </div>
         <div class="footer-col">
           <h4 data-i18n="foot.partnership">Partnership</h4>
+          <a href="/private-home-spa" data-page="homespa" data-i18n="nav.homespa">Private Home Spa</a>
           <a href="/projects" data-page="projects" data-i18n="nav.projects">Our Projects</a>
           <a href="/machinery" data-page="machinery" data-i18n="nav.machinery">The Machinery</a>
           <a href="/why-us" data-page="whyus" data-i18n="nav.whyus">Why Us</a>
@@ -781,7 +932,6 @@
         <div class="footer-col">
           <h4 data-i18n="foot.company">Company</h4>
           <a href="/why-us#team" data-page="whyus" data-anchor="team" data-i18n="foot.about">Who We Are</a>
-          <a href="/blog" data-page="blog" data-i18n="nav.journal">Journal</a>
         </div>
         <div class="footer-col">
           <h4 data-i18n="foot.contact">Contact</h4>
@@ -792,7 +942,7 @@
       </div>
       <div class="footer-base">
         <span data-i18n="foot.rights">&copy; 2026 ELATEVE powered by Kloodos. All rights reserved.</span>
-        <span data-i18n="foot.excl">Exclusive longevity technology partnership &middot; Spain &amp; Europe</span>
+        <span data-i18n="foot.excl">Exclusive Kloodos partnership &middot; Spain &amp; Europe</span>
       </div>
     </div>
   </footer>
@@ -805,8 +955,8 @@
     <div class="popup popup--contact" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
       <button class="popup-close" id="contactClose" aria-label="Close" data-i18n-alt="modal.close">&times;</button>
       <span class="popup-eyebrow">ELATEVE powered by Kloodos</span>
-      <h2 class="popup-title" id="contactTitle" data-i18n="modal.title">Let&rsquo;s talk longevity.</h2>
-      <p class="popup-text" data-i18n="modal.text">Skip the form. Reach a human directly and we will set up your 30 minutes: a discovery call, an onsite walkthrough, then a proposal shaped to your property.</p>
+      <h2 class="popup-title" id="contactTitle" data-i18n="modal.title">Let&rsquo;s talk about your space.</h2>
+      <p class="popup-text" data-i18n="modal.text">Skip the form. Reach a human directly and we will set up your 30 minutes: a discovery call, an onsite walkthrough, then a tailor-made proposal for your home or property.</p>
       <div class="contact-options">
         <a class="contact-opt" href="https://wa.me/34604866573?text=Hi%20ELATEVE%20powered%20by%20Kloodos%20%E2%80%94%20I%27d%20like%20to%20book%2030%20minutes." target="_blank" rel="noopener">
           <span class="contact-opt-k" data-i18n="modal.wa">WhatsApp us</span>
@@ -819,8 +969,6 @@
       </div>
     </div>
   </div>
-
-  <script src="/js/i18n.js?v=20261022-kx45"></script>
-  <script src="/js/app.js?v=20261022-kx45"></script>
+  <script src="/js/app.js?v=20261108-seo2"></script>
 </body>
 </html>
